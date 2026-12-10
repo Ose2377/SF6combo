@@ -125,23 +125,29 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-  const renderCombos = () => {
-    const list = COMBO_DATA[currentChar] || [];
-    comboGridEl.innerHTML = list.map(item => {
-      const tokens = parseRecipeInput(item.recipe ?? item.tokens);
-      return `
-        <article class="combo-card">
-          <div class="meta">
-            <span class="starter">${item.starter}</span>
-            <span class="situation">${item.situation}</span>
-            ${renderDriveCost(item.drive)}
-          </div>
-          <div class="recipe">${formatTokens(tokens, notationMode, currentChar)}</div>
-          <p class="memo">${item.memo}</p>
-        </article>
-      `;
-    }).join("");
-  };
+  const renderSaBadge = (sa) => {
+  if (!sa) return "";
+  return `<span class="badge-sa">${sa}</span>`;
+};
+
+const renderCombos = () => {
+  const list = COMBO_DATA[currentChar] || [];
+  comboGridEl.innerHTML = list.map(item => {
+    const tokens = parseRecipeInput(item.recipe ?? item.tokens);
+    return `
+      <article class="combo-card">
+        <div class="meta">
+          <span class="starter">${item.starter}</span>
+          <span class="situation">${item.situation}</span>
+          ${renderDriveCost(item.drive)}
+          ${renderSaBadge(item.sa)}
+        </div>
+        <div class="recipe">${formatTokens(tokens, notationMode, currentChar)}</div>
+        <p class="memo">${item.memo}</p>
+      </article>
+    `;
+  }).join("");
+};
 
   notationButtonsEl.addEventListener("click", (e) => {
     const btn = e.target.closest("button[data-mode]");
