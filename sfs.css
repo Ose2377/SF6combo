@@ -1,0 +1,178 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+  line-height: 1.6;
+}
+
+.site-header {
+  background-color: #0f172a;
+  color: #ffffff;
+  padding: 16px 20px;
+}
+
+.site-header h1 {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.tab-group,
+.mode-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button {
+  appearance: none;
+  border: 1.5px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #334155;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+button:hover {
+  border-color: #94a3b8;
+}
+
+button.active {
+  background-color: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+/* コンボ一覧グリッド（スマホ1列 / PC2列） */
+.combo-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 700px) {
+  .controls {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .combo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* コンボカード */
+.combo-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.combo-card .meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.combo-card .starter {
+  color: #0f172a;
+}
+
+.combo-card .situation {
+  background-color: #e2e8f0;
+  color: #334155;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+/* ドライブゲージ使用数：緑文字 */
+.combo-card .drive-cost {
+  font-weight: 800;
+  color: #15803d;
+  background-color: #dcfce7;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+/* コンボレシピの枠・文字設定 */
+.recipe {
+  font-size: clamp(0.98rem, 2.2vw, 1.1rem);
+  font-weight: 700;
+  line-height: 1.75;
+  letter-spacing: 0.03em;
+  word-break: break-word;
+  padding: 8px 10px;
+  background-color: #f1f5f9;
+  border-radius: 8px;
+}
+
+/* 矢印（太さ調整なしの素直な表示） */
+.recipe .cmd-arrow {
+  display: inline-block;
+  color: #0f172a;
+  margin: 0 1px;
+}
+
+/* レシピ内のボタン・方向アイコン画像 */
+.recipe img.cmd-icon {
+  display: inline-block;
+  height: 1.08em;
+  max-height: 21px;
+  width: auto;
+  vertical-align: -0.18em;
+  margin: 0 1px;
+  filter: drop-shadow(0 0 1.2px rgba(15, 23, 42, 0.85));
+}
+
+/* SA：赤枠・白文字 */
+.recipe .badge-sa {
+  display: inline-block;
+  padding: 1px 6px;
+  margin: 0 1px;
+  font-size: 0.85em;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #ffffff;
+  background-color: #b91c1c;
+  border: 1.5px solid #ef4444;
+  border-radius: 5px;
+  vertical-align: middle;
+}
+
+.combo-card .memo {
+  font-size: 0.88rem;
+  color: #475569;
+}

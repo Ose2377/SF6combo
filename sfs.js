@@ -1,0 +1,158 @@
+"use strict";
+
+const ICON_DIR = "./img";
+
+// ヘルパー関数群
+const arr = (text) => `<span class="cmd-arrow">${text}</span>`;
+const cmdImg = (fileName, altText) =>
+  `<img src="${ICON_DIR}/${fileName}" alt="${altText}" class="cmd-icon">`;
+const dirImg = (code, altText) =>
+  cmdImg(`key-${code}.png`, altText);
+const pair = (a, b, sep = "") => `${a}${sep}${b}`;
+const saBadge = (label) => `<span class="badge-sa">${label}</span>`;
+
+// 公式アイコン画像（ボタン・特殊キー ＋ 方向キー）
+const IMG = {
+  LP:     cmdImg("icon_punch_l.png", "弱P"),
+  MP:     cmdImg("icon_punch_m.png", "中P"),
+  HP:     cmdImg("icon_punch_h.png", "強P"),
+  P:      cmdImg("icon_punch.png",   "P"),
+  LK:     cmdImg("icon_kick_l.png",  "弱K"),
+  MK:     cmdImg("icon_kick_m.png",  "中K"),
+  HK:     cmdImg("icon_kick_h.png",  "強K"),
+  K:      cmdImg("icon_kick.png",    "K"),
+  N:      cmdImg("key-nutral.png",   "N"),
+  CIRCLE: cmdImg("key-circle.png",   "一回転"),
+
+  // 方向アイコン（u / d / l / r ＋ lc / dc）
+  U:      dirImg("u",  "↑"),
+  D:      dirImg("d",  "↓"),
+  L:      dirImg("l",  "←"),
+  R:      dirImg("r",  "→"),
+  UL:     dirImg("ul", "↖"),
+  UR:     dirImg("ur", "↗"),
+  DL:     dirImg("dl", "↙"),
+  DR:     dirImg("dr", "↘"),
+  LC:     dirImg("lc", "後ろため"),
+  DC:     dirImg("dc", "下ため")
+};
+
+// 全キャラ共通の表記変換辞書
+const TOKEN_MAP = {
+  "LP":   { tenkey: "5LP",  arrow: "弱P",              icon: IMG.LP,                  move: "弱P" },
+  "MP":   { tenkey: "5MP",  arrow: "中P",              icon: IMG.MP,                  move: "中P" },
+  "HP":   { tenkey: "5HP",  arrow: "強P",              icon: IMG.HP,                  move: "強P" },
+  "LK":   { tenkey: "5LK",  arrow: "弱K",              icon: IMG.LK,                  move: "弱K" },
+  "MK":   { tenkey: "5MK",  arrow: "中K",              icon: IMG.MK,                  move: "中K" },
+  "HK":   { tenkey: "5HK",  arrow: "強K",              icon: IMG.HK,                  move: "強K" },
+  "2LP":  { tenkey: "2LP",  arrow: "屈弱P",            icon: `${IMG.D}${IMG.LP}`,     move: "屈弱P" },
+  "2MP":  { tenkey: "2MP",  arrow: "屈中P",            icon: `${IMG.D}${IMG.MP}`,     move: "屈中P" },
+  "2HP":  { tenkey: "2HP",  arrow: "屈強P",            icon: `${IMG.D}${IMG.HP}`,     move: "屈強P" },
+  "2LK":  { tenkey: "2LK",  arrow: "屈弱K",            icon: `${IMG.D}${IMG.LK}`,     move: "屈弱K" },
+  "2MK":  { tenkey: "2MK",  arrow: "屈中K",            icon: `${IMG.D}${IMG.MK}`,     move: "屈中K" },
+  "2HK":  { tenkey: "2HK",  arrow: "屈強K",            icon: `${IMG.D}${IMG.HK}`,     move: "屈強K" },
+  "N":    { tenkey: "5",    arrow: "N",                icon: IMG.N,                   move: "N" },
+  "360P": { tenkey: "360P", arrow: "1回転P",           icon: `${IMG.CIRCLE}${IMG.P}`, move: "1回転P" },
+  "360K": { tenkey: "360K", arrow: "1回転K",           icon: `${IMG.CIRCLE}${IMG.K}`, move: "1回転K" },
+  "66":   { tenkey: "66",   arrow: `${arr("→→")}`,     icon: `${IMG.R}${IMG.R}`,      move: "前ステ" },
+  "44":   { tenkey: "44",   arrow: `${arr("←←")}`,     icon: `${IMG.L}${IMG.L}`,      move: "バクステ" },
+  "DR":   { tenkey: "DR",   arrow: "生ラッシュ",        icon: "DR",                    move: "生ラッシュ" },
+  "CR":   { tenkey: "CR",   arrow: "キャンセルラッシュ", icon: "CR",                    move: "キャンセルラッシュ" },
+  "SA1":  { tenkey: saBadge("SA1"), arrow: saBadge("SA1"), icon: saBadge("SA1"), move: saBadge("SA1") },
+  "SA2":  { tenkey: saBadge("SA2"), arrow: saBadge("SA2"), icon: saBadge("SA2"), move: saBadge("SA2") },
+  "SA3":  { tenkey: saBadge("SA3"), arrow: saBadge("SA3"), icon: saBadge("SA3"), move: saBadge("SA3") }
+};
+
+// キャラ別データの格納先
+const CHAR_MOVES = {};
+const COMBO_DATA = {};
+
+// キャラファイル側から呼び出す登録用ヘルパー
+const registerChar = (charName, data) => {
+  CHAR_MOVES[charName] = data.moves || {};
+  COMBO_DATA[charName] = data.combos || [];
+};
+
+// ">" 区切り文字列でも配列でも受け取れるようにする
+const parseRecipeInput = (input) => {
+  if (Array.isArray(input)) return input;
+  if (typeof input === "string") {
+    return input
+      .split(/\s*>\s*|\s+/)
+      .map(s => s.trim())
+      .filter(Boolean);
+  }
+  return [];
+};
+
+// 描画処理
+window.addEventListener("DOMContentLoaded", () => {
+  let currentChar = Object.keys(COMBO_DATA)[0];
+  let notationMode = "tenkey";
+
+  const charTabsEl = document.getElementById("char-tabs");
+  const notationButtonsEl = document.getElementById("notation-buttons");
+  const comboGridEl = document.getElementById("combo-grid");
+
+  const formatTokens = (tokens, mode, charName) => {
+    const charDict = CHAR_MOVES[charName] || {};
+    return tokens
+      .map(token => {
+        const entry = charDict[token] || TOKEN_MAP[token];
+        return (entry && entry[mode]) ? entry[mode] : token;
+      })
+      .join(" > ");
+  };
+
+  const renderDriveCost = (drive) => {
+    if (!drive) return "";
+    return `<span class="drive-cost">D${drive}</span>`;
+  };
+
+  const renderCharTabs = () => {
+    charTabsEl.querySelectorAll("button").forEach(btn => btn.remove());
+    Object.keys(COMBO_DATA).forEach(charName => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = charName;
+      btn.classList.toggle("active", charName === currentChar);
+      btn.addEventListener("click", () => {
+        currentChar = charName;
+        renderCharTabs();
+        renderCombos();
+      });
+      charTabsEl.appendChild(btn);
+    });
+  };
+
+  const renderCombos = () => {
+    const list = COMBO_DATA[currentChar] || [];
+    comboGridEl.innerHTML = list.map(item => {
+      const tokens = parseRecipeInput(item.recipe ?? item.tokens);
+      return `
+        <article class="combo-card">
+          <div class="meta">
+            <span class="starter">${item.starter}</span>
+            <span class="situation">${item.situation}</span>
+            ${renderDriveCost(item.drive)}
+          </div>
+          <div class="recipe">${formatTokens(tokens, notationMode, currentChar)}</div>
+          <p class="memo">${item.memo}</p>
+        </article>
+      `;
+    }).join("");
+  };
+
+  notationButtonsEl.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-mode]");
+    if (!btn) return;
+    notationMode = btn.dataset.mode;
+    notationButtonsEl.querySelectorAll("button").forEach(b => {
+      b.classList.toggle("active", b === btn);
+    });
+    renderCombos();
+  });
+
+  renderCharTabs();
+  renderCombos();
+});
