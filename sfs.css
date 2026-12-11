@@ -28,11 +28,18 @@ body {
   padding: 16px;
 }
 
+/* スクロール時に操作バーを上部に固定 */
 .controls {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: #f8fafc;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  padding: 10px 0;
   margin-bottom: 18px;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .tab-group,
@@ -70,6 +77,13 @@ button.active {
   display: grid;
   grid-template-columns: 1fr;
   gap: 14px;
+}
+
+@media (max-width: 699px) {
+  .controls button {
+    padding: 5px 10px;
+    font-size: 0.85rem;
+  }
 }
 
 @media (min-width: 700px) {
@@ -195,6 +209,21 @@ button.active {
   font-weight: 700;
 }
 
+/* カウンター (CH) ・パニッシュカウンター (PC) 表記 */
+.recipe .hit-state {
+  margin-left: 2px;
+  font-size: 0.85em;
+  font-weight: 800;
+}
+
+.recipe .hit-state.state-ch {
+  color: #b45309;
+}
+
+.recipe .hit-state.state-pc {
+  color: #dc2626;
+}
+
 /* コンボ繰り返し表記 ((...)×2) */
 .recipe .combo-loop .loop-count {
   margin-left: 2px;
@@ -202,19 +231,63 @@ button.active {
   color: #0f172a;
 }
 
-/* スクロール時に操作バーを上部に固定 */
-.controls {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background-color: #f8fafc;
-  padding: 10px 0;
-  border-bottom: 1px solid #e2e8f0;
+/* SA切り替えボタングループ */
+.combo-card .sa-switch-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
-@media (max-width: 699px) {
-  .controls button {
-    padding: 5px 10px;
-    font-size: 0.85rem;
-  }
+.combo-card button.badge-sa.sa-btn {
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.2;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #b91c1c;
+  border: 1.5px solid #ef4444;
+  cursor: pointer;
+}
+
+.combo-card button.badge-sa.sa-btn:hover {
+  background-color: #fef2f2;
+  border-color: #dc2626;
+}
+
+.combo-card button.badge-sa.sa-btn.active {
+  background-color: #b91c1c;
+  color: #ffffff;
+  border-color: #b91c1c;
+}
+
+/* SA切り替えプルダウン（従来のSAバッジと同じ位置に配置） */
+.combo-card select.sa-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: #fef2f2;
+  color: #991b1b;
+  border: 1.5px solid #ef4444;
+  border-radius: 999px;
+  padding: 2px 20px 2px 8px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23991b1b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+}
+
+.combo-card select.sa-select:hover,
+.combo-card select.sa-select:focus {
+  background-color: #fee2e2;
+  border-color: #dc2626;
+  outline: none;
+}
+
+.combo-card .badge-sa.sa-none {
+  background-color: #f1f5f9;
+  color: #475569;
+  border-color: #94a3b8;
 }

@@ -55,12 +55,33 @@ const TOKEN_MAP = {
   "2LK":  { tenkey: "2LK",  arrow: "屈弱K",            icon: `${IMG.D}${IMG.LK}`,     move: "屈弱K" },
   "2MK":  { tenkey: "2MK",  arrow: "屈中K",            icon: `${IMG.D}${IMG.MK}`,     move: "屈中K" },
   "2HK":  { tenkey: "2HK",  arrow: "屈強K",            icon: `${IMG.D}${IMG.HK}`,     move: "屈強K" },
-  "JLP":   { tenkey: "JLP",  arrow: "ジャンプ弱P",              icon: `${IMG.LP}(ジャンプ中に)`,                  move: "ジャンプ弱P" },
-  "JMP":   { tenkey: "JMP",  arrow: "ジャンプ中P",              icon: `${IMG.MP}(ジャンプ中に)`,                  move: "ジャンプ中P" },
-  "JHP":   { tenkey: "JHP",  arrow: "ジャンプ強P",              icon: `${IMG.HP}(ジャンプ中に)`,                  move: "ジャンプ強P" },
-  "JLK":   { tenkey: "JLK",  arrow: "ジャンプ弱K",              icon: `${IMG.LK}(ジャンプ中に)`,                  move: "ジャンプ弱K" },
-  "JMK":   { tenkey: "JMK",  arrow: "ジャンプ中K",              icon: `${IMG.MK}(ジャンプ中に)`,                  move: "ジャンプ中K" },
-  "JHK":   { tenkey: "JHK",  arrow: "ジャンプ強K",              icon: `${IMG.HK}(ジャンプ中に)`,                  move: "ジャンプ強K" },
+  "JLP":  { tenkey: "JLP",  arrow: "ジャンプ弱P",      icon: `${IMG.LP}(ジャンプ中に)`, move: "ジャンプ弱P" },
+  "JMP":  { tenkey: "JMP",  arrow: "ジャンプ中P",      icon: `${IMG.MP}(ジャンプ中に)`, move: "ジャンプ中P" },
+  "JHP":  { tenkey: "JHP",  arrow: "ジャンプ強P",      icon: `${IMG.HP}(ジャンプ中に)`, move: "ジャンプ強P" },
+  "JLK":  { tenkey: "JLK",  arrow: "ジャンプ弱K",      icon: `${IMG.LK}(ジャンプ中に)`, move: "ジャンプ弱K" },
+  "JMK":  { tenkey: "JMK",  arrow: "ジャンプ中K",      icon: `${IMG.MK}(ジャンプ中に)`, move: "ジャンプ中K" },
+  "JHK":  { tenkey: "JHK",  arrow: "ジャンプ強K",      icon: `${IMG.HK}(ジャンプ中に)`, move: "ジャンプ強K" },
+  // 前ジャンプ・後ジャンプ（共通）
+  "FJ":    { tenkey: "9",    arrow: `${arr("↗")}`,      icon: IMG.UR,                 move: "前ジャンプ" },
+  "BJ":    { tenkey: "7",    arrow: `${arr("↖")}`,      icon: IMG.UL,                 move: "後ジャンプ" },
+  "9":     { tenkey: "9",    arrow: `${arr("↗")}`,      icon: IMG.UR,                 move: "前ジャンプ" },
+  "7":     { tenkey: "7",    arrow: `${arr("↖")}`,      icon: IMG.UL,                 move: "後ジャンプ" },
+
+  // 前ジャンプ攻撃（FJ + J攻撃）
+  "FJLP":  { tenkey: "9LP",  arrow: `${arr("↗")}弱P`,   icon: `${IMG.UR}${IMG.LP}`, move: "前ジャンプ弱P" },
+  "FJMP":  { tenkey: "9MP",  arrow: `${arr("↗")}中P`,   icon: `${IMG.UR}${IMG.MP}`, move: "前ジャンプ中P" },
+  "FJHP":  { tenkey: "9HP",  arrow: `${arr("↗")}強P`,   icon: `${IMG.UR}${IMG.HP}`, move: "前ジャンプ強P" },
+  "FJLK":  { tenkey: "9LK",  arrow: `${arr("↗")}弱K`,   icon: `${IMG.UR}${IMG.LK}`, move: "前ジャンプ弱K" },
+  "FJMK":  { tenkey: "9MK",  arrow: `${arr("↗")}中K`,   icon: `${IMG.UR}${IMG.MK}`, move: "前ジャンプ中K" },
+  "FJHK":  { tenkey: "9HK",  arrow: `${arr("↗")}強K`,   icon: `${IMG.UR}${IMG.HK}`, move: "前ジャンプ強K" },
+
+  // 後ジャンプ攻撃（BJ + J攻撃）
+  "BJLP":  { tenkey: "7LP",  arrow: `${arr("↖")}弱P`,   icon: `${IMG.UL}${IMG.LP}`, move: "後ジャンプ弱P" },
+  "BJMP":  { tenkey: "7MP",  arrow: `${arr("↖")}中P`,   icon: `${IMG.UL}${IMG.MP}`, move: "後ジャンプ中P" },
+  "BJHP":  { tenkey: "7HP",  arrow: `${arr("↖")}強P`,   icon: `${IMG.UL}${IMG.HP}`, move: "後ジャンプ強P" },
+  "BJLK":  { tenkey: "7LK",  arrow: `${arr("↖")}弱K`,   icon: `${IMG.UL}${IMG.LK}`, move: "後ジャンプ弱K" },
+  "BJMK":  { tenkey: "7MK",  arrow: `${arr("↖")}中K`,   icon: `${IMG.UL}${IMG.MK}`, move: "後ジャンプ中K" },
+  "BJHK":  { tenkey: "7HK",  arrow: `${arr("↖")}強K`,   icon: `${IMG.UL}${IMG.HK}`, move: "後ジャンプ強K" },
   "N":    { tenkey: "5",    arrow: "N",                icon: IMG.N,                   move: "N" },
   "360P": { tenkey: "360P", arrow: "1回転P",           icon: `${IMG.CIRCLE}${IMG.P}`, move: "1回転P" },
   "360K": { tenkey: "360K", arrow: "1回転K",           icon: `${IMG.CIRCLE}${IMG.K}`, move: "1回転K" },
@@ -68,7 +89,7 @@ const TOKEN_MAP = {
   "44":   { tenkey: "44",   arrow: `${arr("←←")}`,     icon: `${IMG.L}${IMG.L}`,      move: "バクステ" },
   "DR":   { tenkey: "DR",   arrow: "生ラッシュ",        icon: "DR",                    move: "生ラッシュ" },
   "CR":   { tenkey: "CR",   arrow: "キャンセルラッシュ", icon: "CR",                    move: "キャンセルラッシュ" },
-  "DI":   { tenkey: "DI",   arrow: "インパクト", icon: `${IMG.HP}${IMG.HK}`,                    move: "インパクト" },
+  "DI":   { tenkey: "DI",   arrow: "インパクト",       icon: `${IMG.HP}${IMG.HK}`,    move: "インパクト" },
   "SA1":  { tenkey: saBadge("SA1"), arrow: saBadge("SA1"), icon: saBadge("SA1"), move: saBadge("SA1") },
   "SA2":  { tenkey: saBadge("SA2"), arrow: saBadge("SA2"), icon: saBadge("SA2"), move: saBadge("SA2") },
   "SA3":  { tenkey: saBadge("SA3"), arrow: saBadge("SA3"), icon: saBadge("SA3"), move: saBadge("SA3") }
@@ -84,7 +105,7 @@ const registerChar = (charName, data) => {
   COMBO_DATA[charName] = data.combos || [];
 };
 
-// 1. ">" 区切り文字列でも配列でも受け取れるようにする（"(A > B)x2" のカッコ内は分割しない）
+// ">" 区切り文字列でも配列でも受け取れるようにする（"(A > B)x2" のカッコ内は分割しない）
 const parseRecipeInput = (input) => {
   if (Array.isArray(input)) return input;
   if (typeof input === "string") {
@@ -122,9 +143,9 @@ window.addEventListener("DOMContentLoaded", () => {
   const notationButtonsEl = document.getElementById("notation-buttons");
   const comboGridEl = document.getElementById("combo-grid");
 
-const formatSingleToken = (rawToken, mode, charName) => {
-    // 末尾が "_fk" の場合はフレーム消費として括弧で囲む（例：2HK_fk → (2HK)）
-    if (rawToken.endsWith("_fk")) {
+  const formatSingleToken = (rawToken, mode, charName) => {
+    // 末尾が "_fk" / "_FK" の場合はフレーム消費として括弧で囲む（例：2HK_fk → (2HK)）
+    if (/_fk$/i.test(rawToken)) {
       const baseToken = rawToken.slice(0, -3);
       const formattedBase = formatSingleToken(baseToken, mode, charName);
       return `<span class="frame-kill">(${formattedBase})</span>`;
@@ -160,7 +181,7 @@ const formatSingleToken = (rawToken, mode, charName) => {
     return (entry && entry[mode]) ? entry[mode] : rawToken;
   };
 
-const formatTokens = (tokens, mode, charName) => {
+  const formatTokens = (tokens, mode, charName) => {
     const tcSep = (mode === "icon")
       ? IMG.ARROW_R
       : `<span class="tc-arrow">▶</span>`;
@@ -211,39 +232,149 @@ const formatTokens = (tokens, mode, charName) => {
     });
   };
 
-  const renderSaBadge = (sa) => {
-    if (!sa) return "";
-    return `<span class="badge-sa">${sa}</span>`;
+// SAごとの表示内容（完全レシピ・Dゲージ・メモ）を組み立てる
+  const resolveComboDisplay = (item) => {
+    const baseRecipe = item.recipe ?? item.tokens ?? "";
+    const baseStr = Array.isArray(baseRecipe) ? baseRecipe.join(" > ") : String(baseRecipe).trim();
+
+    let saList = [];
+    if (Array.isArray(item.sa)) {
+      saList = item.sa.map(s => String(s).trim()).filter(Boolean);
+    } else if (typeof item.sa === "string" && item.sa.trim()) {
+      saList = item.sa.split(/[,、]/).map(s => s.trim()).filter(Boolean);
+    }
+
+    const isMultiSa = saList.length > 1;
+
+    const resolveDriveAt = (idx) => {
+      if (Array.isArray(item.drive)) {
+        if (item.drive.length === 0) return 0;
+        return item.drive[idx] ?? item.drive[item.drive.length - 1] ?? 0;
+      }
+      return item.drive ?? 0;
+    };
+
+    if (!isMultiSa) {
+      return {
+        isMultiSa: false,
+        saList: [],
+        activeIndex: 0,
+        activeSa: saList[0] || "",
+        fullRecipeInput: baseStr,
+        drive: resolveDriveAt(0),
+        memo: Array.isArray(item.memo) ? (item.memo[0] || "") : (item.memo || "")
+      };
+    }
+
+    const activeIndex = (typeof item._selectedSaIndex === "number" && item._selectedSaIndex < saList.length)
+      ? item._selectedSaIndex
+      : 0;
+
+    const branches = Array.isArray(item.branch) ? item.branch : [];
+    const ending = (branches[activeIndex] || "").trim();
+    const fullRecipeInput = (baseStr && ending) ? `${baseStr} > ${ending}` : (baseStr || ending);
+
+    const memo = Array.isArray(item.memo)
+      ? (item.memo[activeIndex] ?? item.memo[0] ?? "")
+      : (item.memo || "");
+
+    return {
+      isMultiSa: true,
+      saList,
+      activeIndex,
+      activeSa: saList[activeIndex],
+      fullRecipeInput,
+      drive: resolveDriveAt(activeIndex),
+      memo
+    };
+  };
+
+// SAエリア（単発ならバッジ、複数SAならプルダウンを同じ位置に配置）
+  const renderSaArea = (display) => {
+    if (!display.isMultiSa) {
+      if (!display.activeSa) return "";
+      const isNone = /^(SA0|なし|SAなし|通常|温存|-|none)$/i.test(display.activeSa);
+      return `<span class="badge-sa${isNone ? " sa-none" : ""}">${display.activeSa}</span>`;
+    }
+
+    const optionsHtml = display.saList.map((saLabel, idx) => {
+      const selectedAttr = (idx === display.activeIndex) ? " selected" : "";
+      const displayText = saLabel === "-" ? "－" : saLabel;
+      return `<option value="${idx}"${selectedAttr}>${displayText}</option>`;
+    }).join("");
+
+    return `
+      <select class="sa-select" aria-label="SAルート切り替え">
+        ${optionsHtml}
+      </select>
+    `;
   };
 
   const renderCombos = () => {
     const list = COMBO_DATA[currentChar] || [];
-    comboGridEl.innerHTML = list.map(item => {
-      const tokens = parseRecipeInput(item.recipe ?? item.tokens);
-      return `
-        <article class="combo-card">
-          <div class="meta">
-            <span class="starter">${item.starter}</span>
-            <span class="situation">${item.situation}</span>
-            ${renderDriveCost(item.drive)}
-            ${renderSaBadge(item.sa)}
-          </div>
-          <div class="recipe">${formatTokens(tokens, notationMode, currentChar)}</div>
-          <p class="memo">${item.memo}</p>
-        </article>
+    comboGridEl.innerHTML = "";
+
+    list.forEach((item, index) => {
+      const display = resolveComboDisplay(item);
+      const tokens = parseRecipeInput(display.fullRecipeInput);
+
+      const card = document.createElement("article");
+      card.className = "combo-card";
+      card.dataset.comboIndex = String(index);
+
+      card.innerHTML = `
+        <div class="meta">
+          <span class="starter">${item.starter || ""}</span>
+          <span class="situation">${item.situation || ""}</span>
+          <span class="drive-cost-slot">${renderDriveCost(display.drive)}</span>
+          ${renderSaArea(display)}
+        </div>
+        <div class="recipe">${formatTokens(tokens, notationMode, currentChar)}</div>
+        <p class="memo">${display.memo}</p>
       `;
-    }).join("");
+
+      // SAプルダウンの変更処理
+      if (display.isMultiSa) {
+        const selectEl = card.querySelector("select.sa-select");
+        if (selectEl) {
+          selectEl.addEventListener("change", () => {
+            const nextIdx = Number(selectEl.value);
+            item._selectedSaIndex = nextIdx;
+
+            const updated = resolveComboDisplay(item);
+            const updatedTokens = parseRecipeInput(updated.fullRecipeInput);
+
+            const driveSlotEl = card.querySelector(".drive-cost-slot");
+            if (driveSlotEl) {
+              driveSlotEl.innerHTML = renderDriveCost(updated.drive);
+            }
+            const recipeEl = card.querySelector(".recipe");
+            if (recipeEl) {
+              recipeEl.innerHTML = formatTokens(updatedTokens, notationMode, currentChar);
+            }
+            const memoEl = card.querySelector(".memo");
+            if (memoEl) {
+              memoEl.textContent = updated.memo;
+            }
+          });
+        }
+      }
+
+      comboGridEl.appendChild(card);
+    });
   };
 
-  notationButtonsEl.addEventListener("click", (e) => {
-    const btn = e.target.closest("button[data-mode]");
-    if (!btn) return;
-    notationMode = btn.dataset.mode;
-    notationButtonsEl.querySelectorAll("button").forEach(b => {
-      b.classList.toggle("active", b === btn);
+  if (notationButtonsEl) {
+    notationButtonsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-mode]");
+      if (!btn) return;
+      notationMode = btn.dataset.mode;
+      notationButtonsEl.querySelectorAll("button").forEach(b => {
+        b.classList.toggle("active", b === btn);
+      });
+      renderCombos();
     });
-    renderCombos();
-  });
+  }
 
   renderCharTabs();
   renderCombos();
