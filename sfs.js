@@ -4,37 +4,41 @@ const ICON_DIR = "./img";
 
 // ヘルパー関数群
 const arr = (text) => `<span class="cmd-arrow">${text}</span>`;
-const cmdImg = (fileName, altText) =>
-  `<img src="${ICON_DIR}/${fileName}" alt="${altText}" class="cmd-icon">`;
+const cmdImg = (fileName, altText, extraClass = "") => {
+  const cls = extraClass ? `cmd-icon ${extraClass}` : "cmd-icon";
+  return `<img src="${ICON_DIR}/${fileName}" alt="${altText}" class="${cls}">`;
+};
 const dirImg = (code, altText) =>
   cmdImg(`key-${code}.png`, altText);
 const pair = (a, b, sep = "") => `${a}${sep}${b}`;
 const saBadge = (label) => `<span class="badge-sa">${label}</span>`;
 
-// 公式アイコン画像（ボタン・特殊キー ＋ 方向キー）
+// 公式アイコン画像（ボタン・特殊キー ＋ 方向キー ＋ 区切りアイコン）
 const IMG = {
-  LP:     cmdImg("icon_punch_l.png", "弱P"),
-  MP:     cmdImg("icon_punch_m.png", "中P"),
-  HP:     cmdImg("icon_punch_h.png", "強P"),
-  P:      cmdImg("icon_punch.png",   "P"),
-  LK:     cmdImg("icon_kick_l.png",  "弱K"),
-  MK:     cmdImg("icon_kick_m.png",  "中K"),
-  HK:     cmdImg("icon_kick_h.png",  "強K"),
-  K:      cmdImg("icon_kick.png",    "K"),
-  N:      cmdImg("key-nutral.png",   "N"),
-  CIRCLE: cmdImg("key-circle.png",   "一回転"),
+  LP:      cmdImg("icon_punch_l.png", "弱P"),
+  MP:      cmdImg("icon_punch_m.png", "中P"),
+  HP:      cmdImg("icon_punch_h.png", "強P"),
+  P:       cmdImg("icon_punch.png",   "P"),
+  LK:      cmdImg("icon_kick_l.png",  "弱K"),
+  MK:      cmdImg("icon_kick_m.png",  "中K"),
+  HK:      cmdImg("icon_kick_h.png",  "強K"),
+  K:       cmdImg("icon_kick.png",    "K"),
+  N:       cmdImg("key-nutral.png",   "N"),
+  CIRCLE:  cmdImg("key-circle.png",   "一回転"),
+  ARROW_R: cmdImg("arrow_r.png",      "▶",  "tc-icon"),
+  OR:      cmdImg("key_or.png",       "or", "or-icon"),
 
   // 方向アイコン（u / d / l / r ＋ lc / dc）
-  U:      dirImg("u",  "↑"),
-  D:      dirImg("d",  "↓"),
-  L:      dirImg("l",  "←"),
-  R:      dirImg("r",  "→"),
-  UL:     dirImg("ul", "↖"),
-  UR:     dirImg("ur", "↗"),
-  DL:     dirImg("dl", "↙"),
-  DR:     dirImg("dr", "↘"),
-  LC:     dirImg("lc", "後ろため"),
-  DC:     dirImg("dc", "下ため")
+  U:       dirImg("u",  "↑"),
+  D:       dirImg("d",  "↓"),
+  L:       dirImg("l",  "←"),
+  R:       dirImg("r",  "→"),
+  UL:      dirImg("ul", "↖"),
+  UR:      dirImg("ur", "↗"),
+  DL:      dirImg("dl", "↙"),
+  DR:      dirImg("dr", "↘"),
+  LC:      dirImg("lc", "後ろため"),
+  DC:      dirImg("dc", "下ため")
 };
 
 // 全キャラ共通の表記変換辞書
@@ -51,6 +55,12 @@ const TOKEN_MAP = {
   "2LK":  { tenkey: "2LK",  arrow: "屈弱K",            icon: `${IMG.D}${IMG.LK}`,     move: "屈弱K" },
   "2MK":  { tenkey: "2MK",  arrow: "屈中K",            icon: `${IMG.D}${IMG.MK}`,     move: "屈中K" },
   "2HK":  { tenkey: "2HK",  arrow: "屈強K",            icon: `${IMG.D}${IMG.HK}`,     move: "屈強K" },
+  "JLP":   { tenkey: "JLP",  arrow: "ジャンプ弱P",              icon: `${IMG.LP}(ジャンプ中に)`,                  move: "ジャンプ弱P" },
+  "JMP":   { tenkey: "JMP",  arrow: "ジャンプ中P",              icon: `${IMG.MP}(ジャンプ中に)`,                  move: "ジャンプ中P" },
+  "JHP":   { tenkey: "JHP",  arrow: "ジャンプ強P",              icon: `${IMG.HP}(ジャンプ中に)`,                  move: "ジャンプ強P" },
+  "JLK":   { tenkey: "JLK",  arrow: "ジャンプ弱K",              icon: `${IMG.LK}(ジャンプ中に)`,                  move: "ジャンプ弱K" },
+  "JMK":   { tenkey: "JMK",  arrow: "ジャンプ中K",              icon: `${IMG.MK}(ジャンプ中に)`,                  move: "ジャンプ中K" },
+  "JHK":   { tenkey: "JHK",  arrow: "ジャンプ強K",              icon: `${IMG.HK}(ジャンプ中に)`,                  move: "ジャンプ強K" },
   "N":    { tenkey: "5",    arrow: "N",                icon: IMG.N,                   move: "N" },
   "360P": { tenkey: "360P", arrow: "1回転P",           icon: `${IMG.CIRCLE}${IMG.P}`, move: "1回転P" },
   "360K": { tenkey: "360K", arrow: "1回転K",           icon: `${IMG.CIRCLE}${IMG.K}`, move: "1回転K" },
@@ -94,12 +104,47 @@ window.addEventListener("DOMContentLoaded", () => {
   const notationButtonsEl = document.getElementById("notation-buttons");
   const comboGridEl = document.getElementById("combo-grid");
 
-  const formatTokens = (tokens, mode, charName) => {
+const formatSingleToken = (rawToken, mode, charName) => {
+    // 末尾が "_fk" の場合はフレーム消費として括弧で囲む（例：2HK_fk → (2HK)）
+    if (rawToken.endsWith("_fk")) {
+      const baseToken = rawToken.slice(0, -3);
+      const formattedBase = formatSingleToken(baseToken, mode, charName);
+      return `<span class="frame-kill">(${formattedBase})</span>`;
+    }
+
+    // "214LP/214MP" のように "/" で併記された技を変換
+    if (rawToken.includes("/")) {
+      const orSep = (mode === "icon") ? ` ${IMG.OR} ` : " / ";
+      return rawToken
+        .split("/")
+        .map(part => part.trim())
+        .filter(Boolean)
+        .map(part => formatSingleToken(part, mode, charName))
+        .join(orSep);
+    }
+
     const charDict = CHAR_MOVES[charName] || {};
+    const entry = charDict[rawToken] || TOKEN_MAP[rawToken];
+    return (entry && entry[mode]) ? entry[mode] : rawToken;
+  };
+
+  const formatTokens = (tokens, mode, charName) => {
+    const tcSep = (mode === "icon")
+      ? IMG.ARROW_R
+      : `<span class="tc-arrow">▶</span>`;
+
     return tokens
       .map(token => {
-        const entry = charDict[token] || TOKEN_MAP[token];
-        return (entry && entry[mode]) ? entry[mode] : token;
+        // "4MP▶MP" のように "▶" を含む場合はターゲットコンボとして結合
+        if (token.includes("▶")) {
+          return token
+            .split("▶")
+            .map(part => part.trim())
+            .filter(Boolean)
+            .map(part => formatSingleToken(part, mode, charName))
+            .join(tcSep);
+        }
+        return formatSingleToken(token, mode, charName);
       })
       .join(" > ");
   };
@@ -126,28 +171,28 @@ window.addEventListener("DOMContentLoaded", () => {
   };
 
   const renderSaBadge = (sa) => {
-  if (!sa) return "";
-  return `<span class="badge-sa">${sa}</span>`;
-};
+    if (!sa) return "";
+    return `<span class="badge-sa">${sa}</span>`;
+  };
 
-const renderCombos = () => {
-  const list = COMBO_DATA[currentChar] || [];
-  comboGridEl.innerHTML = list.map(item => {
-    const tokens = parseRecipeInput(item.recipe ?? item.tokens);
-    return `
-      <article class="combo-card">
-        <div class="meta">
-          <span class="starter">${item.starter}</span>
-          <span class="situation">${item.situation}</span>
-          ${renderDriveCost(item.drive)}
-          ${renderSaBadge(item.sa)}
-        </div>
-        <div class="recipe">${formatTokens(tokens, notationMode, currentChar)}</div>
-        <p class="memo">${item.memo}</p>
-      </article>
-    `;
-  }).join("");
-};
+  const renderCombos = () => {
+    const list = COMBO_DATA[currentChar] || [];
+    comboGridEl.innerHTML = list.map(item => {
+      const tokens = parseRecipeInput(item.recipe ?? item.tokens);
+      return `
+        <article class="combo-card">
+          <div class="meta">
+            <span class="starter">${item.starter}</span>
+            <span class="situation">${item.situation}</span>
+            ${renderDriveCost(item.drive)}
+            ${renderSaBadge(item.sa)}
+          </div>
+          <div class="recipe">${formatTokens(tokens, notationMode, currentChar)}</div>
+          <p class="memo">${item.memo}</p>
+        </article>
+      `;
+    }).join("");
+  };
 
   notationButtonsEl.addEventListener("click", (e) => {
     const btn = e.target.closest("button[data-mode]");
