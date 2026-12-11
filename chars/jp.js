@@ -62,7 +62,7 @@ registerChar("JP", {
       memo: "超基本コンボ。設置後は弾でDゲージ削り&回復を狙う。歩きでDゲージ回復&ライン上げもgood。ラッシュと飛びに注意。"
     },
     {
-      situation: "端設置後シューティングコン",
+      situation: "基本・ノーゲージ",
       starter: "中or強トルバランhit",
       drive: 0,
       recipe: "(設置締め) > 236MK > 22HP > (設置自動起爆) > 236MK > 22HP > 214HP",
@@ -81,7 +81,7 @@ registerChar("JP", {
       memo: "画面端基本リーサルコンボ。通称Wヴィリーナコンボ。"
     },
     {
-      situation: "基本・SA2連携",
+      situation: "基本・中央・SA2連携",
       starter: "ジラント始動",
       drive: 1,
       sa: "SA2",
@@ -89,7 +89,7 @@ registerChar("JP", {
       memo: "超基本SA2コンボ。相手のDゲージを2本削れる。"
     },
     {
-      situation: "設置スタンコン",
+      situation: "基本・リーサル・最大・スタン",
       starter: "OD設置",
       drive: 6,
       sa: "SA3",
@@ -97,7 +97,7 @@ registerChar("JP", {
       memo: "3ゲージ基本最大コンボ。"
     },
     {
-      situation: "インパクトPC入れ替えコン",
+      situation: "端背負い・入れ替え・低コスト・状況重視・DI(PC)",
       starter: "インパクトPC始動",
       drive: 3,
       recipe: "214LP+MP > LP > 6HK > 214MP_VA > JMK > JMK > HP > 214HP",
