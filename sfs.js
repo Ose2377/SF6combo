@@ -62,26 +62,27 @@ const TOKEN_MAP = {
   "JMK":  { tenkey: "JMK",  arrow: "ジャンプ中K",      icon: `${IMG.MK}(ジャンプ中に)`, move: "ジャンプ中K" },
   "JHK":  { tenkey: "JHK",  arrow: "ジャンプ強K",      icon: `${IMG.HK}(ジャンプ中に)`, move: "ジャンプ強K" },
   // 前ジャンプ・後ジャンプ（共通）
-  "FJ":    { tenkey: "9",    arrow: `${arr("↗")}`,      icon: IMG.UR,                 move: "前ジャンプ" },
-  "BJ":    { tenkey: "7",    arrow: `${arr("↖")}`,      icon: IMG.UL,                 move: "後ジャンプ" },
-  "9":     { tenkey: "9",    arrow: `${arr("↗")}`,      icon: IMG.UR,                 move: "前ジャンプ" },
-  "7":     { tenkey: "7",    arrow: `${arr("↖")}`,      icon: IMG.UL,                 move: "後ジャンプ" },
+  "FJ":   { tenkey: "9",    arrow: `${arr("↗")}`,      icon: IMG.UR,                 move: "前ジャンプ" },
+  "BJ":   { tenkey: "7",    arrow: `${arr("↖")}`,      icon: IMG.UL,                 move: "後ジャンプ" },
+  "9":    { tenkey: "9",    arrow: `${arr("↗")}`,      icon: IMG.UR,                 move: "前ジャンプ" },
+  "7":    { tenkey: "7",    arrow: `${arr("↖")}`,      icon: IMG.UL,                 move: "後ジャンプ" },
 
   // 前ジャンプ攻撃（FJ + J攻撃）
-  "FJLP":  { tenkey: "9LP",  arrow: `${arr("↗")}弱P`,   icon: `${IMG.UR}${IMG.LP}`, move: "前ジャンプ弱P" },
-  "FJMP":  { tenkey: "9MP",  arrow: `${arr("↗")}中P`,   icon: `${IMG.UR}${IMG.MP}`, move: "前ジャンプ中P" },
-  "FJHP":  { tenkey: "9HP",  arrow: `${arr("↗")}強P`,   icon: `${IMG.UR}${IMG.HP}`, move: "前ジャンプ強P" },
-  "FJLK":  { tenkey: "9LK",  arrow: `${arr("↗")}弱K`,   icon: `${IMG.UR}${IMG.LK}`, move: "前ジャンプ弱K" },
-  "FJMK":  { tenkey: "9MK",  arrow: `${arr("↗")}中K`,   icon: `${IMG.UR}${IMG.MK}`, move: "前ジャンプ中K" },
-  "FJHK":  { tenkey: "9HK",  arrow: `${arr("↗")}強K`,   icon: `${IMG.UR}${IMG.HK}`, move: "前ジャンプ強K" },
+  "FJLP": { tenkey: "9LP",  arrow: `${arr("↗")}弱P`,   icon: `${IMG.UR}${IMG.LP}`, move: "前ジャンプ弱P" },
+  "FJMP": { tenkey: "9MP",  arrow: `${arr("↗")}中P`,   icon: `${IMG.UR}${IMG.MP}`, move: "前ジャンプ中P" },
+  "FJHP": { tenkey: "9HP",  arrow: `${arr("↗")}強P`,   icon: `${IMG.UR}${IMG.HP}`, move: "前ジャンプ強P" },
+  "FJLK": { tenkey: "9LK",  arrow: `${arr("↗")}弱K`,   icon: `${IMG.UR}${IMG.LK}`, move: "前ジャンプ弱K" },
+  "FJMK": { tenkey: "9MK",  arrow: `${arr("↗")}中K`,   icon: `${IMG.UR}${IMG.MK}`, move: "前ジャンプ中K" },
+  "FJHK": { tenkey: "9HK",  arrow: `${arr("↗")}強K`,   icon: `${IMG.UR}${IMG.HK}`, move: "前ジャンプ強K" },
 
   // 後ジャンプ攻撃（BJ + J攻撃）
-  "BJLP":  { tenkey: "7LP",  arrow: `${arr("↖")}弱P`,   icon: `${IMG.UL}${IMG.LP}`, move: "後ジャンプ弱P" },
-  "BJMP":  { tenkey: "7MP",  arrow: `${arr("↖")}中P`,   icon: `${IMG.UL}${IMG.MP}`, move: "後ジャンプ中P" },
-  "BJHP":  { tenkey: "7HP",  arrow: `${arr("↖")}強P`,   icon: `${IMG.UL}${IMG.HP}`, move: "後ジャンプ強P" },
-  "BJLK":  { tenkey: "7LK",  arrow: `${arr("↖")}弱K`,   icon: `${IMG.UL}${IMG.LK}`, move: "後ジャンプ弱K" },
-  "BJMK":  { tenkey: "7MK",  arrow: `${arr("↖")}中K`,   icon: `${IMG.UL}${IMG.MK}`, move: "後ジャンプ中K" },
-  "BJHK":  { tenkey: "7HK",  arrow: `${arr("↖")}強K`,   icon: `${IMG.UL}${IMG.HK}`, move: "後ジャンプ強K" },
+  "BJLP": { tenkey: "7LP",  arrow: `${arr("↖")}弱P`,   icon: `${IMG.UL}${IMG.LP}`, move: "後ジャンプ弱P" },
+  "BJMP": { tenkey: "7MP",  arrow: `${arr("↖")}中P`,   icon: `${IMG.UL}${IMG.MP}`, move: "後ジャンプ中P" },
+  "BJHP": { tenkey: "7HP",  arrow: `${arr("↖")}強P`,   icon: `${IMG.UL}${IMG.HP}`, move: "後ジャンプ強P" },
+  "BJLK": { tenkey: "7LK",  arrow: `${arr("↖")}弱K`,   icon: `${IMG.UL}${IMG.LK}`, move: "後ジャンプ弱K" },
+  "BJMK": { tenkey: "7MK",  arrow: `${arr("↖")}中K`,   icon: `${IMG.UL}${IMG.MK}`, move: "後ジャンプ中K" },
+  "BJHK": { tenkey: "7HK",  arrow: `${arr("↖")}強K`,   icon: `${IMG.UL}${IMG.HK}`, move: "後ジャンプ強K" },
+
   "N":    { tenkey: "5",    arrow: "N",                icon: IMG.N,                   move: "N" },
   "360P": { tenkey: "360P", arrow: "1回転P",           icon: `${IMG.CIRCLE}${IMG.P}`, move: "1回転P" },
   "360K": { tenkey: "360K", arrow: "1回転K",           icon: `${IMG.CIRCLE}${IMG.K}`, move: "1回転K" },
@@ -94,6 +95,17 @@ const TOKEN_MAP = {
   "SA2":  { tenkey: saBadge("SA2"), arrow: saBadge("SA2"), icon: saBadge("SA2"), move: saBadge("SA2") },
   "SA3":  { tenkey: saBadge("SA3"), arrow: saBadge("SA3"), icon: saBadge("SA3"), move: saBadge("SA3") }
 };
+
+// 系統別タグ定義（後からタグや系統を追加しやすい構造）
+const TAG_GROUPS = [
+  { label: "位置", tags: ["中央", "画面端", "端背負い", "距離限"] },
+  { label: "難易度", tags: ["基本", "高難度"] },
+  { label: "コスト・運び", tags: ["ノーゲージ", "低コスト", "リーサル", "微歩き"] },
+  { label: "リターン", tags: ["最大", "ガチ最大", "運び重視", "状況重視", "ゲージ回収"] },
+  { label: "始動・状況", tags: ["DI壁ドン", "DI(PC)", "スタン"] }
+];
+
+const ALL_KNOWN_TAGS = TAG_GROUPS.flatMap(g => g.tags);
 
 // キャラ別データの格納先
 const CHAR_MOVES = {};
@@ -138,10 +150,84 @@ const parseRecipeInput = (input) => {
 window.addEventListener("DOMContentLoaded", () => {
   let currentChar = Object.keys(COMBO_DATA)[0];
   let notationMode = "tenkey";
+  const selectedTags = new Set();
+  let isFilterOpen = false;
 
   const charTabsEl = document.getElementById("char-tabs");
   const notationButtonsEl = document.getElementById("notation-buttons");
+  const tagFiltersEl = document.getElementById("tag-filters");
   const comboGridEl = document.getElementById("combo-grid");
+
+  // item.tags と item.situation から対象タグ一覧を取得
+  const getComboTags = (item) => {
+    const rawList = Array.isArray(item.tags)
+      ? item.tags
+      : (typeof item.tags === "string" ? item.tags.split(/[,、]/) : []);
+
+    const normalized = rawList.map(t => String(t).trim()).filter(Boolean);
+    const situationText = String(item.situation || "");
+
+    ALL_KNOWN_TAGS.forEach(knownTag => {
+      if (situationText.includes(knownTag) && !normalized.includes(knownTag)) {
+        normalized.push(knownTag);
+      }
+    });
+
+    return normalized;
+  };
+
+  // 選択中タグをすべて含むか（AND条件）
+  const matchesSelectedTags = (item) => {
+    if (selectedTags.size === 0) return true;
+    const itemTags = getComboTags(item);
+    return Array.from(selectedTags).every(tag => itemTags.includes(tag));
+  };
+
+  const renderTagFilters = () => {
+    if (!tagFiltersEl) return;
+
+    const groupsHtml = TAG_GROUPS.map(group => {
+      const chipsHtml = group.tags.map(tag => {
+        const isActive = selectedTags.has(tag);
+        return `<button type="button" class="tag-chip${isActive ? " active" : ""}" data-tag="${tag}">${tag}</button>`;
+      }).join("");
+
+      return `
+        <div class="tag-group">
+          <span class="tag-group-label">${group.label}</span>
+          <div class="tag-chip-list">${chipsHtml}</div>
+        </div>
+      `;
+    }).join("");
+
+    const countBadge = selectedTags.size > 0 ? ` <span class="filter-count">${selectedTags.size}</span>` : "";
+    const clearHtml = selectedTags.size > 0
+      ? `<button type="button" class="tag-clear-btn">クリア</button>`
+      : "";
+
+    const activeChipsHtml = selectedTags.size > 0
+      ? `<div class="active-tags-bar">${Array.from(selectedTags).map(tag =>
+          `<button type="button" class="active-tag-pill" data-tag="${tag}">${tag} ×</button>`
+        ).join("")}</div>`
+      : "";
+
+    tagFiltersEl.innerHTML = `
+      <div class="filter-trigger-row">
+        <button type="button" class="filter-toggle-btn${(isFilterOpen || selectedTags.size > 0) ? " has-active" : ""}" aria-expanded="${isFilterOpen}">
+          <span>絞り込み</span>${countBadge}
+        </button>
+        ${clearHtml}
+        ${activeChipsHtml}
+      </div>
+      <div class="filter-popover${isFilterOpen ? " is-open" : ""}" role="dialog" aria-label="タグ選択">
+        <div class="tag-groups-wrap">${groupsHtml}</div>
+        <div class="tag-filter-actions">
+          <span class="tag-mode-hint">条件：AND（全一致）</span>
+          <button type="button" class="filter-done-btn">閉じる</button>
+        </div>
+      </div>
+    `;
+  };
 
   const formatSingleToken = (rawToken, mode, charName) => {
     // 末尾が "_fk" / "_FK" の場合はフレーム消費として括弧で囲む（例：2HK_fk → (2HK)）
@@ -212,7 +298,7 @@ window.addEventListener("DOMContentLoaded", () => {
   };
 
   const renderDriveCost = (drive) => {
-    if (!drive) return "";
+    if (drive === undefined || drive === null || drive === "") return "";
     return `<span class="drive-cost">D${drive}</span>`;
   };
 
@@ -232,7 +318,7 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-// SAごとの表示内容（完全レシピ・Dゲージ・メモ）を組み立てる
+  // SAごとの表示内容（完全レシピ・Dゲージ・メモ）を組み立てる
   const resolveComboDisplay = (item) => {
     const baseRecipe = item.recipe ?? item.tokens ?? "";
     const baseStr = Array.isArray(baseRecipe) ? baseRecipe.join(" > ") : String(baseRecipe).trim();
@@ -289,7 +375,7 @@ window.addEventListener("DOMContentLoaded", () => {
     };
   };
 
-// SAエリア（単発ならバッジ、複数SAならプルダウンを同じ位置に配置）
+  // SAエリア（単発ならバッジ、複数SAならプルダウンを同じ位置に配置）
   const renderSaArea = (display) => {
     if (!display.isMultiSa) {
       if (!display.activeSa) return "";
@@ -311,8 +397,13 @@ window.addEventListener("DOMContentLoaded", () => {
   };
 
   const renderCombos = () => {
-    const list = COMBO_DATA[currentChar] || [];
+    const list = (COMBO_DATA[currentChar] || []).filter(matchesSelectedTags);
     comboGridEl.innerHTML = "";
+
+    if (list.length === 0) {
+      comboGridEl.innerHTML = `<p class="empty-msg">条件に一致するコンボはありません。</p>`;
+      return;
+    }
 
     list.forEach((item, index) => {
       const display = resolveComboDisplay(item);
@@ -364,18 +455,68 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-  if (notationButtonsEl) {
-    notationButtonsEl.addEventListener("click", (e) => {
-      const btn = e.target.closest("button[data-mode]");
-      if (!btn) return;
-      notationMode = btn.dataset.mode;
-      notationButtonsEl.querySelectorAll("button").forEach(b => {
-        b.classList.toggle("active", b === btn);
-      });
+  if (tagFiltersEl) {
+    tagFiltersEl.addEventListener("click", (e) => {
+      const toggleBtn = e.target.closest("button.filter-toggle-btn");
+      if (toggleBtn) {
+        isFilterOpen = !isFilterOpen;
+        renderTagFilters();
+        return;
+      }
+
+      const doneBtn = e.target.closest("button.filter-done-btn");
+      if (doneBtn) {
+        isFilterOpen = false;
+        renderTagFilters();
+        return;
+      }
+
+      const clearBtn = e.target.closest("button.tag-clear-btn");
+      if (clearBtn) {
+        selectedTags.clear();
+        renderTagFilters();
+        renderCombos();
+        return;
+      }
+
+      const activePill = e.target.closest("button.active-tag-pill[data-tag]");
+      if (activePill) {
+        selectedTags.delete(activePill.dataset.tag);
+        renderTagFilters();
+        renderCombos();
+        return;
+      }
+
+      const chip = e.target.closest("button.tag-chip[data-tag]");
+      if (!chip) return;
+      const tag = chip.dataset.tag;
+      if (selectedTags.has(tag)) {
+        selectedTags.delete(tag);
+      } else {
+        selectedTags.add(tag);
+      }
+      renderTagFilters();
       renderCombos();
     });
   }
 
+  document.addEventListener("click", (e) => {
+    if (!isFilterOpen) return;
+    const path = e.composedPath ? e.composedPath() : [];
+    if (!path.includes(tagFiltersEl) && !tagFiltersEl.contains(e.target)) {
+      isFilterOpen = false;
+      renderTagFilters();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && isFilterOpen) {
+      isFilterOpen = false;
+      renderTagFilters();
+    }
+  });
+
   renderCharTabs();
+  renderTagFilters();
   renderCombos();
 });

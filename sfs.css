@@ -38,7 +38,7 @@ body {
   flex-direction: column;
   gap: 12px;
   padding: 10px 0;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
   border-bottom: 1px solid #e2e8f0;
 }
 
@@ -67,6 +67,167 @@ button:hover {
 }
 
 button.active {
+  background-color: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+/* タグ絞り込み（コンパクト＋ポップアップ） */
+.tag-filters {
+  position: relative;
+  z-index: 25;
+  margin-bottom: 16px;
+}
+
+.filter-trigger-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tag-filters button.filter-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  font-size: 0.85rem;
+  border-radius: 999px;
+}
+
+.tag-filters button.filter-toggle-btn.has-active {
+  background-color: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background-color: #ef4444;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.active-tags-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.tag-filters button.active-tag-pill {
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  border-radius: 999px;
+  background-color: #e2e8f0;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.tag-filters button.active-tag-pill:hover {
+  background-color: #cbd5e1;
+}
+
+.tag-filters button.tag-clear-btn {
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  border-radius: 999px;
+  color: #64748b;
+}
+
+/* ポップアップ本体 */
+.filter-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background-color: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filter-popover.is-open {
+  display: flex;
+}
+
+.tag-groups-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tag-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tag-group-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #64748b;
+  min-width: 76px;
+}
+
+.tag-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tag-filters button.tag-chip {
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background-color: #f8fafc;
+  color: #334155;
+}
+
+.tag-filters button.tag-chip:hover {
+  border-color: #94a3b8;
+  background-color: #f1f5f9;
+}
+
+.tag-filters button.tag-chip.active {
+  background-color: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.tag-filter-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.tag-mode-hint {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.tag-filters button.filter-done-btn {
+  padding: 4px 14px;
+  font-size: 0.78rem;
+  border-radius: 8px;
   background-color: #0f172a;
   color: #ffffff;
   border-color: #0f172a;
@@ -290,4 +451,12 @@ button.active {
   background-color: #f1f5f9;
   color: #475569;
   border-color: #94a3b8;
+}
+
+.empty-msg {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.9rem;
+  padding: 24px 12px;
 }
