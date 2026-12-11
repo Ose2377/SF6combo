@@ -202,17 +202,19 @@ button.active {
   color: #0f172a;
 }
 
-/* カウンター (CH) ・パニッシュカウンター (PC) 表記 */
-.recipe .hit-state {
-  margin-left: 2px;
-  font-size: 0.85em;
-  font-weight: 800;
+/* スクロール時に操作バーを上部に固定 */
+.controls {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: #f8fafc;
+  padding: 10px 0;
+  border-bottom: 1px solid #e2e8f0;
 }
 
-.recipe .hit-state.state-ch {
-  color: #b45309; /* 視認性の高いアンバー（黄土色） */
-}
-
-.recipe .hit-state.state-pc {
-  color: #dc2626; /* パニカン用の赤 */
+@media (max-width: 699px) {
+  .controls button {
+    padding: 5px 10px;
+    font-size: 0.85rem;
+  }
 }
