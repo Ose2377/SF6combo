@@ -92,5 +92,21 @@ registerChar("JP", {
       recipe: "214LP+MP > LP > 6HK > 214MP_VA > JMK > JMK > HP > 214P",
       memo: "入れ替えて設置できるオシャレなガチコン。"
     },
-  ]
+    {
+      situation:"端強P(PC)設置コンボ",
+      starter:"強P(PC)",
+      drive:6,
+      sa:"SA3",
+      recipe:"HP_PC > 214PP > MK > 236LP > 2HK_FK > 214PP > HP > 236HK > JHP_FK > 236KK > 22P > 236LP > 236236KK ",
+      memo: "OD設置×2のJPらしいコンボ。f消費のジャンプ攻撃は投げでも何でも可。"
+    },
+        {
+      situation:"",
+      starter:"",
+      drive:0,
+      sa:0,
+      recipe:"2LK > 2LP > LP > 236LP",
+      memo: "テンプレート"
+    }
+  ],
 });

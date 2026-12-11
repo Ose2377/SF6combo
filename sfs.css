@@ -194,3 +194,25 @@ button.active {
   color: #475569;
   font-weight: 700;
 }
+
+/* コンボ繰り返し表記 ((...)×2) */
+.recipe .combo-loop .loop-count {
+  margin-left: 2px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+/* カウンター (CH) ・パニッシュカウンター (PC) 表記 */
+.recipe .hit-state {
+  margin-left: 2px;
+  font-size: 0.85em;
+  font-weight: 800;
+}
+
+.recipe .hit-state.state-ch {
+  color: #b45309; /* 視認性の高いアンバー（黄土色） */
+}
+
+.recipe .hit-state.state-pc {
+  color: #dc2626; /* パニカン用の赤 */
+}

@@ -130,6 +130,20 @@ const formatSingleToken = (rawToken, mode, charName) => {
       return `<span class="frame-kill">(${formattedBase})</span>`;
     }
 
+    // 末尾が "_CH" / "_ch" の場合はカウンター表記を付与（例：2MP_CH → 2MP(CH)）
+    if (/_ch$/i.test(rawToken)) {
+      const baseToken = rawToken.slice(0, -3);
+      const formattedBase = formatSingleToken(baseToken, mode, charName);
+      return `${formattedBase}<span class="hit-state state-ch">(CH)</span>`;
+    }
+
+    // 末尾が "_PC" / "_pc" の場合はパニカン表記を付与（例：5HP_PC → 5HP(PC)）
+    if (/_pc$/i.test(rawToken)) {
+      const baseToken = rawToken.slice(0, -3);
+      const formattedBase = formatSingleToken(baseToken, mode, charName);
+      return `${formattedBase}<span class="hit-state state-pc">(PC)</span>`;
+    }
+
     // "214LP/214MP" のように "/" で併記された技を変換
     if (rawToken.includes("/")) {
       const orSep = (mode === "icon") ? ` ${IMG.OR} ` : " / ";
