@@ -33,45 +33,49 @@ registerChar("JP", {
     "236KK":   { tenkey: "236KK",   arrow: `${arr("↓↘→")}KK`,     icon: `${IMG.D}${IMG.DR}${IMG.R}${pair(IMG.K, IMG.K)}`,   move: "ODトルバラン" },
     "214K":    { tenkey: "214K",    arrow: `${arr("↓↙←")}K`,    icon: `${IMG.D}${IMG.DL}${IMG.L}${IMG.K}`,               move: "アブニマーチ" },
     "214KK":   { tenkey: "214KK",   arrow: `${arr("↓↙←")}KK`, icon: `${IMG.D}${IMG.DL}${IMG.L}${pair(IMG.K, IMG.K)}`, move: "ODアブニマーチ" },
-    "236236P":   { tenkey: "236236P",   arrow: `${arr("↓↘→↓↘→")}P`,    icon: `${IMG.D}${IMG.DR}${IMG.R}${IMG.D}${IMG.DR}${IMG.R}${IMG.P}`,               move: "チェルノボーグ" },
-    "214214P":   { tenkey: "214214P",   arrow: `${arr("↓↙←↓↙←")}P`,    icon: `${IMG.D}${IMG.DL}${IMG.L}${IMG.D}${IMG.DL}${IMG.L}${IMG.P}`,               move: "ラヴーシュカ" },
-    "236236K":   { tenkey: "236236K",   arrow: `${arr("↓↘→↓↘→")}K`,    icon: `${IMG.D}${IMG.DR}${IMG.R}${IMG.D}${IMG.DR}${IMG.R}${IMG.K}`,               move: "ザプリェット" },
+    "236236P": { tenkey: "236236P",   arrow: `${arr("↓↘→↓↘→")}P`,    icon: `${IMG.D}${IMG.DR}${IMG.R}${IMG.D}${IMG.DR}${IMG.R}${IMG.P}`,               move: "チェルノボーグ" },
+    "214214P": { tenkey: "214214P",   arrow: `${arr("↓↙←↓↙←")}P`,    icon: `${IMG.D}${IMG.DL}${IMG.L}${IMG.D}${IMG.DL}${IMG.L}${IMG.P}`,               move: "ラヴーシュカ" },
+    "236236K": { tenkey: "236236K",   arrow: `${arr("↓↘→↓↘→")}K`,    icon: `${IMG.D}${IMG.DR}${IMG.R}${IMG.D}${IMG.DR}${IMG.R}${IMG.K}`,               move: "ザプリェット" },
     "6MK":     { tenkey: "6MK",     arrow: `${arr("→")}中K`,      icon: `${IMG.R}${IMG.MK}`,                                 move: "ギリオチーナ" },
     "3HP":     { tenkey: "3HP",     arrow: `${arr("↘")}強P`,      icon: `${IMG.DR}${IMG.HP}`,                                 move: "シャーロスチ" },
     "6HK":     { tenkey: "6HK",     arrow: `${arr("→")}強K`,      icon: `${IMG.R}${IMG.HK}`,                                 move: "ヴィリーナ" },
-    "6HK":     { tenkey: "6HK",     arrow: `${arr("→")}強K`,      icon: `${IMG.R}${IMG.HK}`,                                 move: "ヴィリーナ" }
+    "4MP":     { tenkey: "4MP",     arrow: `${arr("←")}中P`,      icon: `${IMG.L}${IMG.MP}`,                                 move: "クロームストレルカ(1)" },
+    "4MP-MP":  { tenkey: "4MP▶MP",     arrow: `${arr("←")}中P${arr("▶")}中P`,      icon: `${IMG.L}${IMG.MP}${IMG.ARROW_R}${IMG.MP}`,                                 move: "クロームストレルカ(2)" },
+    "HK-HP":  { tenkey: "HK▶HP",     arrow: `強K${arr("▶")}強P`,      icon: `${IMG.HK}${IMG.ARROW_R}${IMG.HP}`,                                 move: "ジラント" },
+    "HK-HP-HP":  { tenkey: "HK▶HP▶HP",     arrow: `強K${arr("▶")}強P${arr("▶")}強P`,      icon: `${IMG.HK}${IMG.ARROW_R}${IMG.HP}${IMG.ARROW_R}${IMG.HP}`,                                 move: "ジラントルカー" },
+    "HK-HP-HK":  { tenkey: "HK▶HP▶HK",     arrow: `強K${arr("▶")}強P${arr("▶")}強K`,      icon: `${IMG.HK}${IMG.ARROW_R}${IMG.HP}${IMG.ARROW_R}${IMG.HK}`,                                 move: "ジラントナガー" }
   },
 
   combos: [
     {
-      situation: "中央・基本・運び",
+      situation: "中央・基本",
       starter: "屈中P始動",
-      drive: 4,
-      recipe: "2MP > CR > 2HP > 236HP > 66 > DR > 6HK > 236HP",
-      memo: "運びと設置で攻めを継続するルート。"
+      drive: 3,
+      recipe: "2MP > CR > 2HP > 236HP > 236MK > 22HP 214HP ",
+      memo: "超基本コンボ。設置後は弾でDゲージ削り&回復を狙う。歩きでDゲージ回復&ライン上げもgood。ラッシュと飛びに注意。"
     },
     {
-      situation: "中央・設置連携",
-      starter: "屈中P始動",
+      situation: "端設置後シューティングコン",
+      starter: "中or強トルバランhit",
+      drive: 0,
+      recipe: "(設置締め) > 236MK > 22HP > (設置自動起爆) > 236MK > 22HP > 214HP",
+      memo: "端設置後に中下弾ヒット後の基本コンボ。ノーゲージで高火力なのに再設置も可能な神コンボ。中級者以上には基本当たらない。"
+    },
+    {
+      situation: "画面端・基本・リーサル",
+      starter: "強K始動",
       drive: 5,
-      recipe: "2MP > CR > 2HP > 214OD_H > 66 > MP",
-      memo: "中＋強押しで奥に設置し、前ステから中Pを重ねる。"
+      sa: "SA3", //赤枠をここに表示
+      recipe: "HK > 2MP > CR > (6HK > 236MP)×2 > HP > 236KK > 22P > 236LP > 236236K ",
+      memo: "画面端基本リーサルコンボ。通称Wヴィリーナコンボ。"
     },
     {
-      situation: "確反・リーサル",
-      starter: "強Pパニカン",
-      drive: 2,
-      sa: "SA1", //赤枠をここに表示
-      recipe: "HP > 236PP > 236236P",
-      memo: "SA1ゲージがあるときの最大締め。"
-    },
-    {
-      situation: "中央・設置連携",
-      starter: "屈中P始動",
-      drive: 5,
+      situation: "基本・SA2連携",
+      starter: "ジラント始動",
+      drive: 1,
       sa: "SA2",
-      recipe: "214PP > 214K > 3HP > 6HK > 6MK > HP > 236PP > 22PP > 214214P > 236236K",
-      memo: "test。"
+      recipe: "HK-HP > 214214P > 2MK > HK > 2HP > 214HP > HP > DI > 22HP > 214HP",
+      memo: "超基本SA2コンボ。相手のDゲージを2本削れる。"
     },
         {
       situation: "設置スタンコン",

@@ -68,6 +68,7 @@ const TOKEN_MAP = {
   "44":   { tenkey: "44",   arrow: `${arr("←←")}`,     icon: `${IMG.L}${IMG.L}`,      move: "バクステ" },
   "DR":   { tenkey: "DR",   arrow: "生ラッシュ",        icon: "DR",                    move: "生ラッシュ" },
   "CR":   { tenkey: "CR",   arrow: "キャンセルラッシュ", icon: "CR",                    move: "キャンセルラッシュ" },
+  "DI":   { tenkey: "DI",   arrow: "インパクト", icon: `${IMG.HP}${IMG.HK}`,                    move: "インパクト" },
   "SA1":  { tenkey: saBadge("SA1"), arrow: saBadge("SA1"), icon: saBadge("SA1"), move: saBadge("SA1") },
   "SA2":  { tenkey: saBadge("SA2"), arrow: saBadge("SA2"), icon: saBadge("SA2"), move: saBadge("SA2") },
   "SA3":  { tenkey: saBadge("SA3"), arrow: saBadge("SA3"), icon: saBadge("SA3"), move: saBadge("SA3") }
@@ -83,14 +84,31 @@ const registerChar = (charName, data) => {
   COMBO_DATA[charName] = data.combos || [];
 };
 
-// ">" 区切り文字列でも配列でも受け取れるようにする
+// 1. ">" 区切り文字列でも配列でも受け取れるようにする（"(A > B)x2" のカッコ内は分割しない）
 const parseRecipeInput = (input) => {
   if (Array.isArray(input)) return input;
   if (typeof input === "string") {
-    return input
-      .split(/\s*>\s*|\s+/)
-      .map(s => s.trim())
-      .filter(Boolean);
+    const result = [];
+    let current = "";
+    let depth = 0;
+
+    for (let i = 0; i < input.length; i++) {
+      const ch = input[i];
+      if (ch === "(") {
+        depth++;
+        current += ch;
+      } else if (ch === ")") {
+        depth = Math.max(0, depth - 1);
+        current += ch;
+      } else if (depth === 0 && ch === ">") {
+        if (current.trim()) result.push(current.trim());
+        current = "";
+      } else {
+        current += ch;
+      }
+    }
+    if (current.trim()) result.push(current.trim());
+    return result;
   }
   return [];
 };
@@ -128,13 +146,22 @@ const formatSingleToken = (rawToken, mode, charName) => {
     return (entry && entry[mode]) ? entry[mode] : rawToken;
   };
 
-  const formatTokens = (tokens, mode, charName) => {
+const formatTokens = (tokens, mode, charName) => {
     const tcSep = (mode === "icon")
       ? IMG.ARROW_R
       : `<span class="tc-arrow">▶</span>`;
 
     return tokens
       .map(token => {
+        // "(2LP > 2LP)x2" または "(2LP > 2LP)×2" の繰り返し表記を処理
+        const loopMatch = token.match(/^\((.+)\)\s*[x×](\d+)$/i);
+        if (loopMatch) {
+          const innerTokens = parseRecipeInput(loopMatch[1]);
+          const count = loopMatch[2];
+          const formattedInner = formatTokens(innerTokens, mode, charName);
+          return `<span class="combo-loop">(${formattedInner})<span class="loop-count">×${count}</span></span>`;
+        }
+
         // "4MP▶MP" のように "▶" を含む場合はターゲットコンボとして結合
         if (token.includes("▶")) {
           return token
