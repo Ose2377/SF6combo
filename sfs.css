@@ -143,20 +143,21 @@ button.active {
 }
 
 /* ポップアップ本体 */
+/* ポップアップ（押し出し展開にしてコンボカードと被らないようにする） */
 .filter-popover {
   display: none;
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  right: 0;
+  position: static;
+  margin-top: 8px;
   z-index: 30;
   background-color: #ffffff;
   border: 1.5px solid #cbd5e1;
   border-radius: 12px;
   padding: 12px 14px;
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
   flex-direction: column;
   gap: 10px;
+  max-height: 55vh;
+  overflow-y: auto;
 }
 
 .filter-popover.is-open {
