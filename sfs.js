@@ -96,24 +96,24 @@ const TOKEN_MAP = {
   "SA3":  { tenkey: saBadge("SA3"), arrow: saBadge("SA3"), icon: saBadge("SA3"), move: saBadge("SA3") }
 };
 
-// 系統別タグ定義（後からタグや系統を追加しやすい構造）
+// 共通の系統別タグ定義（後からタグや系統を追加しやすい構造）
 const TAG_GROUPS = [
   { label: "位置", tags: ["中央", "画面端", "端背負い", "距離限"] },
   { label: "難易度", tags: ["基本", "高難度"] },
   { label: "コスト・運び", tags: ["ノーゲージ", "低コスト", "リーサル", "微歩き"] },
-  { label: "リターン", tags: ["最大", "ガチ最大", "運び重視", "状況重視", "入れ替え" , "ゲージ回収"] },
+  { label: "リターン", tags: ["最大", "ガチ最大", "運び重視", "状況重視", "ゲージ回収"] },
   { label: "始動・状況", tags: ["DI壁ドン", "DI(PC)", "スタン"] }
 ];
 
-const ALL_KNOWN_TAGS = TAG_GROUPS.flatMap(g => g.tags);
-
 // キャラ別データの格納先
 const CHAR_MOVES = {};
+const CHAR_TAG_GROUPS = {};
 const COMBO_DATA = {};
 
 // キャラファイル側から呼び出す登録用ヘルパー
 const registerChar = (charName, data) => {
   CHAR_MOVES[charName] = data.moves || {};
+  CHAR_TAG_GROUPS[charName] = data.tagGroups || data.tags || [];
   COMBO_DATA[charName] = data.combos || [];
 };
 
@@ -158,8 +158,52 @@ window.addEventListener("DOMContentLoaded", () => {
   const tagFiltersEl = document.getElementById("tag-filters");
   const comboGridEl = document.getElementById("combo-grid");
 
+  // 共通タグとキャラ別タグを統合して返す
+  const getActiveTagGroups = (charName) => {
+    const merged = TAG_GROUPS.map(g => ({
+      label: g.label,
+      tags: [...g.tags]
+    }));
+
+    const extraGroups = CHAR_TAG_GROUPS[charName] || [];
+    extraGroups.forEach(entry => {
+      if (entry && typeof entry === "object" && Array.isArray(entry.tags)) {
+        const target = merged.find(g => g.label === entry.label);
+        if (target) {
+          entry.tags.forEach(tag => {
+            if (tag && !target.tags.includes(tag)) target.tags.push(tag);
+          });
+        } else {
+          merged.push({
+            label: entry.label || "キャラ専用",
+            tags: [...entry.tags]
+          });
+        }
+      } else if (typeof entry === "string" && entry.trim()) {
+        let charGroup = merged.find(g => g.label === "キャラ専用");
+        if (!charGroup) {
+          charGroup = { label: "キャラ専用", tags: [] };
+          merged.push(charGroup);
+        }
+        if (!charGroup.tags.includes(entry.trim())) {
+          charGroup.tags.push(entry.trim());
+        }
+      }
+    });
+
+    return merged;
+  };
+
+  const getKnownTagsForChar = (charName) => {
+    return getActiveTagGroups(charName).flatMap(g => g.tags);
+  };
+
+  const GLOBAL_TAG_SET = new Set(TAG_GROUPS.flatMap(g => g.tags));
+
+  const isCharSpecificTag = (tag) => !GLOBAL_TAG_SET.has(tag);
+
   // item.tags と item.situation から対象タグ一覧を取得
-  const getComboTags = (item) => {
+  const getComboTags = (item, charName = currentChar) => {
     const rawList = Array.isArray(item.tags)
       ? item.tags
       : (typeof item.tags === "string" ? item.tags.split(/[,、]/) : []);
@@ -167,7 +211,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const normalized = rawList.map(t => String(t).trim()).filter(Boolean);
     const situationText = String(item.situation || "");
 
-    ALL_KNOWN_TAGS.forEach(knownTag => {
+    getKnownTagsForChar(charName).forEach(knownTag => {
       if (situationText.includes(knownTag) && !normalized.includes(knownTag)) {
         normalized.push(knownTag);
       }
@@ -177,19 +221,27 @@ window.addEventListener("DOMContentLoaded", () => {
   };
 
   // 選択中タグをすべて含むか（AND条件）
-  const matchesSelectedTags = (item) => {
+  const matchesSelectedTags = (item, charName = currentChar) => {
     if (selectedTags.size === 0) return true;
-    const itemTags = getComboTags(item);
+    const itemTags = getComboTags(item, charName);
     return Array.from(selectedTags).every(tag => itemTags.includes(tag));
+  };
+
+  const getFilteredCombos = (charName = currentChar) => {
+    return (COMBO_DATA[charName] || []).filter(item => matchesSelectedTags(item, charName));
   };
 
   const renderTagFilters = () => {
     if (!tagFiltersEl) return;
 
-    const groupsHtml = TAG_GROUPS.map(group => {
+    const hitCount = getFilteredCombos(currentChar).length;
+    const activeGroups = getActiveTagGroups(currentChar);
+
+    const groupsHtml = activeGroups.map(group => {
       const chipsHtml = group.tags.map(tag => {
         const isActive = selectedTags.has(tag);
-        return `<button type="button" class="tag-chip${isActive ? " active" : ""}" data-tag="${tag}">${tag}</button>`;
+        const charClass = isCharSpecificTag(tag) ? " is-char-tag" : "";
+        return `<button type="button" class="tag-chip${charClass}${isActive ? " active" : ""}" data-tag="${tag}">${tag}</button>`;
       }).join("");
 
       return `
@@ -206,9 +258,10 @@ window.addEventListener("DOMContentLoaded", () => {
       : "";
 
     const activeChipsHtml = selectedTags.size > 0
-      ? `<div class="active-tags-bar">${Array.from(selectedTags).map(tag =>
-          `<button type="button" class="active-tag-pill" data-tag="${tag}">${tag} ×</button>`
-        ).join("")}</div>`
+      ? `<div class="active-tags-bar">${Array.from(selectedTags).map(tag => {
+          const charClass = isCharSpecificTag(tag) ? " is-char-tag" : "";
+          return `<button type="button" class="active-tag-pill${charClass}" data-tag="${tag}">${tag} ×</button>`;
+        }).join("")}</div>`
       : "";
 
     tagFiltersEl.innerHTML = `
@@ -216,13 +269,14 @@ window.addEventListener("DOMContentLoaded", () => {
         <button type="button" class="filter-toggle-btn${(isFilterOpen || selectedTags.size > 0) ? " has-active" : ""}" aria-expanded="${isFilterOpen}">
           <span>絞り込み</span>${countBadge}
         </button>
+        <span class="filter-hit-count${hitCount === 0 ? " is-zero" : ""}">${hitCount}件</span>
         ${clearHtml}
         ${activeChipsHtml}
       </div>
       <div class="filter-popover${isFilterOpen ? " is-open" : ""}" role="dialog" aria-label="タグ選択">
         <div class="tag-groups-wrap">${groupsHtml}</div>
         <div class="tag-filter-actions">
-          <span class="tag-mode-hint">条件：AND（全一致）</span>
+          <span class="tag-mode-hint">AND一致 ・ ${hitCount}件ヒット</span>
           <button type="button" class="filter-done-btn">閉じる</button>
         </div>
       </div>
@@ -311,7 +365,12 @@ window.addEventListener("DOMContentLoaded", () => {
       btn.classList.toggle("active", charName === currentChar);
       btn.addEventListener("click", () => {
         currentChar = charName;
+        const availableTags = new Set(getKnownTagsForChar(currentChar));
+        Array.from(selectedTags).forEach(tag => {
+          if (!availableTags.has(tag)) selectedTags.delete(tag);
+        });
         renderCharTabs();
+        renderTagFilters();
         renderCombos();
       });
       charTabsEl.appendChild(btn);
@@ -397,7 +456,7 @@ window.addEventListener("DOMContentLoaded", () => {
   };
 
   const renderCombos = () => {
-    const list = (COMBO_DATA[currentChar] || []).filter(matchesSelectedTags);
+    const list = getFilteredCombos(currentChar);
     comboGridEl.innerHTML = "";
 
     if (list.length === 0) {
@@ -498,23 +557,35 @@ window.addEventListener("DOMContentLoaded", () => {
       renderTagFilters();
       renderCombos();
     });
+
+    document.addEventListener("click", (e) => {
+      if (!isFilterOpen) return;
+      const path = e.composedPath ? e.composedPath() : [];
+      if (!path.includes(tagFiltersEl) && !tagFiltersEl.contains(e.target)) {
+        isFilterOpen = false;
+        renderTagFilters();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isFilterOpen) {
+        isFilterOpen = false;
+        renderTagFilters();
+      }
+    });
   }
 
-  document.addEventListener("click", (e) => {
-    if (!isFilterOpen) return;
-    const path = e.composedPath ? e.composedPath() : [];
-    if (!path.includes(tagFiltersEl) && !tagFiltersEl.contains(e.target)) {
-      isFilterOpen = false;
-      renderTagFilters();
-    }
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && isFilterOpen) {
-      isFilterOpen = false;
-      renderTagFilters();
-    }
-  });
+  if (notationButtonsEl) {
+    notationButtonsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-mode]");
+      if (!btn) return;
+      notationMode = btn.dataset.mode;
+      notationButtonsEl.querySelectorAll("button").forEach(b => {
+        b.classList.toggle("active", b === btn);
+      });
+      renderCombos();
+    });
+  }
 
   renderCharTabs();
   renderTagFilters();

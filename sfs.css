@@ -234,6 +234,20 @@ button.active {
   border-color: #0f172a;
 }
 
+.filter-hit-count {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #475569;
+  background-color: #e2e8f0;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.filter-hit-count.is-zero {
+  color: #b91c1c;
+  background-color: #fee2e2;
+}
+
 /* コンボ一覧グリッド（スマホ1列 / PC2列） */
 .combo-grid {
   display: grid;
@@ -460,4 +474,27 @@ button.active {
   color: #64748b;
   font-size: 0.9rem;
   padding: 24px 12px;
+}
+
+.tag-filters button.tag-chip.is-char-tag {
+  background-color: #f5f3ff;
+  border-color: #c4b5fd;
+  color: #5b21b6;
+}
+
+.tag-filters button.tag-chip.is-char-tag:hover {
+  background-color: #ede9fe;
+  border-color: #a78bfa;
+}
+
+.tag-filters button.tag-chip.is-char-tag.active {
+  background-color: #6d28d9;
+  border-color: #6d28d9;
+  color: #ffffff;
+}
+
+.tag-filters button.active-tag-pill.is-char-tag {
+  background-color: #ede9fe;
+  border-color: #c4b5fd;
+  color: #5b21b6;
 }
