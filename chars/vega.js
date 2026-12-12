@@ -22,6 +22,12 @@ registerChar("ベガ", {
     "[4]6MP_WM":   { tenkey: "[4]6MP(マイン付与時)", arrow: `${arr("[←]→")}中P(マイン付与時)`, icon: `${IMG.LC}${IMG.R}${IMG.MP}(マイン付与時)`,                   move: "中サイコクラッシャーアタック(マイン付与時)" },
     "[4]6HP_WM":   { tenkey: "[4]6HP(マイン付与時)", arrow: `${arr("[←]→")}強P(マイン付与時)`, icon: `${IMG.LC}${IMG.R}${IMG.HP}(マイン付与時)`,                   move: "強サイコクラッシャーアタック(マイン付与時)" },
     "[4]6PP_WM":   { tenkey: "[4]6PP(マイン付与時)", arrow: `${arr("[←]→")}PP(マイン付与時)`,  icon: `${IMG.LC}${IMG.R}${IMG.P}${IMG.P}(マイン付与時)`,            move: "ODサイコクラッシャーアタック(マイン付与時)" },
+    "[2]8LK":      { tenkey: "[2]8LK",              arrow: `${arr("[↓]↑")}弱K`,             ikon: `${IMG.DC}${IMG.U}${IMG.LK}`,                                 move: "弱シャドウライズ"},
+    "[2]8MK":      { tenkey: "[2]8MK",              arrow: `${arr("[↓]↑")}中K`,             ikon: `${IMG.DC}${IMG.U}${IMG.MK}`,                                 move: "中シャドウライズ"},
+    "[2]8HK":      { tenkey: "[2]8HK",              arrow: `${arr("[↓]↑")}強K`,             ikon: `${IMG.DC}${IMG.U}${IMG.HK}`,                                 move: "強シャドウライズ"},
+    "[2]8KK":      { tenkey: "[2]8KK",              arrow: `${arr("[↓]↑")}KK`,             ikon: `${IMG.DC}${IMG.U}${IMG.K}${IMG.K}`,                                 move: "ODシャドウライズ"},
+    "SR-K":        { tenkey: "K(シャドウライズ中に)",              arrow: `K(シャドウライズ中に)`,             ikon: `${IMG.K}(シャドウライズ中に)`,                                 move: "ヘッドプレス"},
+    "SR-K-P":        { tenkey: "K(シャドウライズ中に)▶P(ヘッドプレス後に)",              arrow: `K(シャドウライズ中に)▶P(ヘッドプレス後に)`,             ikon: `${IMG.K}(シャドウライズ中に)${IMG.ARROW_R}${IMG.P}(ヘッドプレス後に)`,                                 move: "ヘッドプレス▶サマーソルトスカルダイバー"},
     "236236K":     { tenkey: "236236K",              arrow: `${arr("↓↘→↓↘→")}K`,            icon: `${IMG.D}${IMG.DR}${IMG.R}${IMG.D}${IMG.DR}${IMG.R}${IMG.K}`, move: "ニープレスナイトメア" },
     "214214K":     { tenkey: "214214K",              arrow: `${arr("↓↙←↓↙←")}K`,            icon: `${IMG.D}${IMG.DL}${IMG.L}${IMG.D}${IMG.DL}${IMG.L}${IMG.K}`, move: "サイコパニッシャー" },
     "236236P":     { tenkey: "236236P",              arrow: `${arr("↓↘→↓↘→")}P`,            icon: `${IMG.D}${IMG.DR}${IMG.R}${IMG.D}${IMG.DR}${IMG.R}${IMG.P}`, move: "アンリミテッドサイコクラッシャー" },
@@ -54,6 +60,23 @@ tagGroups: [
       lineMemo: [
         "超基本コンボ。強マイン後はラッシュで中段/小足/投げが重なる。端では前ステ>持続膝。",
         "超基本コンボ。悪夢をみせてやろう"
+      ]
+    },
+    {
+      situation: "基本・低コスト・ゲージ回収・マイン付与時",
+      starter: "ラッシュ攻撃",
+      drive: 3,
+      sa: "",
+      recipe: "DR > 4HK > MP > 2MP > 236KK > 236HK > (マイン起爆) > [2]8HK > SR-K-P > 214LP",
+      lineBranch: [
+        ""
+      ],
+      branch: [
+        ""
+      ],
+      lineMemo: [
+        "１ゲージ回収コンボ。",
+
       ]
     },
     {
