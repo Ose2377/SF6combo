@@ -96,14 +96,18 @@ const TOKEN_MAP = {
   "SA3":  { tenkey: saBadge("SA3"), arrow: saBadge("SA3"), icon: saBadge("SA3"), move: saBadge("SA3") }
 };
 
-// 共通の系統別タグ定義（後からタグや系統を追加しやすい構造）
+// 共通の系統別タグ定義
 const TAG_GROUPS = [
   { label: "位置", tags: ["中央", "画面端", "端背負い", "距離限"] },
-  { label: "難易度", tags: ["基本", "高難度"] },
-  { label: "コスト・運び", tags: ["ノーゲージ", "低コスト", "リーサル", "微歩き"] },
-  { label: "リターン", tags: ["最大", "ガチ最大", "運び重視", "状況重視", "ゲージ回収"] },
+  { label: "難易度", tags: ["基本", "高難度","簡易版"] },
+  { label: "コスト・運び", tags: ["ノーゲージ", "低コスト", "リーサル", "微歩き", "入れ替え"] },
+  { label: "リターン", tags: ["最大", "ガチ最大","火力重視", "運び重視", "状況重視", "ゲージ回収"] },
   { label: "始動・状況", tags: ["DI壁ドン", "DI(PC)", "スタン"] }
 ];
+
+// 自動検出用の line / reward 候補
+const LINE_KEYWORDS = ["中央", "画面端", "端背負い", "距離限"];
+const REWARD_KEYWORDS = ["最大", "ガチ最大","火力重視", "運び重視", "状況重視", "ゲージ回収"];
 
 // キャラ別データの格納先
 const CHAR_MOVES = {};
@@ -144,6 +148,24 @@ const parseRecipeInput = (input) => {
     return result;
   }
   return [];
+};
+
+const parseOptionList = (val) => {
+  if (Array.isArray(val)) {
+    return val.flatMap(v => String(v).split(/[,、]/).map(s => s.trim()).filter(Boolean));
+  }
+  if (typeof val === "string" && val.trim()) {
+    return val.split(/[,、]/).map(s => s.trim()).filter(Boolean);
+  }
+  return [];
+};
+
+// situation文字列を "・" / "、" / "," で分割してトークン配列にする
+const splitSituationTokens = (situationStr) => {
+  return String(situationStr || "")
+    .split(/[・、,]/)
+    .map(s => s.trim())
+    .filter(Boolean);
 };
 
 // 描画処理
@@ -199,10 +221,41 @@ window.addEventListener("DOMContentLoaded", () => {
   };
 
   const GLOBAL_TAG_SET = new Set(TAG_GROUPS.flatMap(g => g.tags));
-
   const isCharSpecificTag = (tag) => !GLOBAL_TAG_SET.has(tag);
 
-  // item.tags と item.situation から対象タグ一覧を取得
+  // situation から line / reward を自動検出し、余ったタグ（remainedTags）を返す
+  const extractSituationParts = (item, charName = currentChar) => {
+    const rawTokens = splitSituationTokens(item.situation);
+
+    const charRewardTags = (CHAR_TAG_GROUPS[charName] || [])
+      .filter(g => g && (g.label === "reward" || g.label === "リターン"))
+      .flatMap(g => g.tags || []);
+    const rewardSet = new Set([...REWARD_KEYWORDS, ...charRewardTags]);
+    const lineSet = new Set(LINE_KEYWORDS);
+
+    // 明示的に item.line / item.reward があれば優先しつつ、situation からも自動検出
+    const detectedLines = parseOptionList(item.line);
+    const detectedRewards = parseOptionList(item.reward);
+    const remainedTags = [];
+
+    rawTokens.forEach(tok => {
+      if (lineSet.has(tok)) {
+        if (!detectedLines.includes(tok)) detectedLines.push(tok);
+      } else if (rewardSet.has(tok)) {
+        if (!detectedRewards.includes(tok)) detectedRewards.push(tok);
+      } else {
+        remainedTags.push(tok);
+      }
+    });
+
+    return {
+      lines: detectedLines,
+      rewards: detectedRewards,
+      remainedTags
+    };
+  };
+
+  // item.tags / item.situation から対象タグ一覧を取得
   const getComboTags = (item, charName = currentChar) => {
     const rawList = Array.isArray(item.tags)
       ? item.tags
@@ -210,6 +263,10 @@ window.addEventListener("DOMContentLoaded", () => {
 
     const normalized = rawList.map(t => String(t).trim()).filter(Boolean);
     const situationText = String(item.situation || "");
+
+    splitSituationTokens(situationText).forEach(tok => {
+      if (!normalized.includes(tok)) normalized.push(tok);
+    });
 
     getKnownTagsForChar(charName).forEach(knownTag => {
       if (situationText.includes(knownTag) && !normalized.includes(knownTag)) {
@@ -284,28 +341,24 @@ window.addEventListener("DOMContentLoaded", () => {
   };
 
   const formatSingleToken = (rawToken, mode, charName) => {
-    // 末尾が "_fk" / "_FK" の場合はフレーム消費として括弧で囲む（例：2HK_fk → (2HK)）
     if (/_fk$/i.test(rawToken)) {
       const baseToken = rawToken.slice(0, -3);
       const formattedBase = formatSingleToken(baseToken, mode, charName);
       return `<span class="frame-kill">(${formattedBase})</span>`;
     }
 
-    // 末尾が "_CH" / "_ch" の場合はカウンター表記を付与（例：2MP_CH → 2MP(CH)）
     if (/_ch$/i.test(rawToken)) {
       const baseToken = rawToken.slice(0, -3);
       const formattedBase = formatSingleToken(baseToken, mode, charName);
       return `${formattedBase}<span class="hit-state state-ch">(CH)</span>`;
     }
 
-    // 末尾が "_PC" / "_pc" の場合はパニカン表記を付与（例：5HP_PC → 5HP(PC)）
     if (/_pc$/i.test(rawToken)) {
       const baseToken = rawToken.slice(0, -3);
       const formattedBase = formatSingleToken(baseToken, mode, charName);
       return `${formattedBase}<span class="hit-state state-pc">(PC)</span>`;
     }
 
-    // "214LP/214MP" のように "/" で併記された技を変換
     if (rawToken.includes("/")) {
       const orSep = (mode === "icon") ? ` ${IMG.OR} ` : " / ";
       return rawToken
@@ -328,7 +381,6 @@ window.addEventListener("DOMContentLoaded", () => {
 
     return tokens
       .map(token => {
-        // "(2LP > 2LP)x2" または "(2LP > 2LP)×2" の繰り返し表記を処理
         const loopMatch = token.match(/^\((.+)\)\s*[x×](\d+)$/i);
         if (loopMatch) {
           const innerTokens = parseRecipeInput(loopMatch[1]);
@@ -337,7 +389,6 @@ window.addEventListener("DOMContentLoaded", () => {
           return `<span class="combo-loop">(${formattedInner})<span class="loop-count">×${count}</span></span>`;
         }
 
-        // "4MP▶MP" のように "▶" を含む場合はターゲットコンボとして結合
         if (token.includes("▶")) {
           return token
             .split("▶")
@@ -354,6 +405,18 @@ window.addEventListener("DOMContentLoaded", () => {
   const renderDriveCost = (drive) => {
     if (drive === undefined || drive === null || drive === "") return "";
     return `<span class="drive-cost">D${drive}</span>`;
+  };
+
+  // 余ったタグを個別の span として描画（キャラ専用タグには is-char-tag を付与）
+  const renderRemainedTags = (remainedTags = []) => {
+    if (!Array.isArray(remainedTags) || remainedTags.length === 0) return "";
+    return remainedTags
+      .map((tag, idx) => {
+        const charClass = isCharSpecificTag(tag) ? " is-char-tag" : "";
+        const sep = idx < remainedTags.length - 1 ? `<span class="situation-sep">・</span>` : "";
+        return `<span class="situation-tag${charClass}">${tag}</span>${sep}`;
+      })
+      .join("");
   };
 
   const renderCharTabs = () => {
@@ -377,82 +440,110 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-  // SAごとの表示内容（完全レシピ・Dゲージ・メモ）を組み立てる
+  // コンボごとの表示内容を組み立てる（line / reward 自動抽出＋余りタグの分離）
   const resolveComboDisplay = (item) => {
     const baseRecipe = item.recipe ?? item.tokens ?? "";
     const baseStr = Array.isArray(baseRecipe) ? baseRecipe.join(" > ") : String(baseRecipe).trim();
 
-    let saList = [];
-    if (Array.isArray(item.sa)) {
-      saList = item.sa.map(s => String(s).trim()).filter(Boolean);
-    } else if (typeof item.sa === "string" && item.sa.trim()) {
-      saList = item.sa.split(/[,、]/).map(s => s.trim()).filter(Boolean);
-    }
+    const { lines: lineList, rewards: rewardList, remainedTags } = extractSituationParts(item, currentChar);
+    const remainedSituationText = remainedTags.join("・");
 
+    const isMultiLine = lineList.length > 1;
+    const activeLineIndex = (lineList.length > 0 && typeof item._selectedLineIndex === "number" && item._selectedLineIndex < lineList.length)
+      ? item._selectedLineIndex
+      : 0;
+
+    const isMultiReward = rewardList.length > 1;
+    const activeRewardIndex = (rewardList.length > 0 && typeof item._selectedRewardIndex === "number" && item._selectedRewardIndex < rewardList.length)
+      ? item._selectedRewardIndex
+      : 0;
+
+    const saList = parseOptionList(item.sa);
     const isMultiSa = saList.length > 1;
-
-    const resolveDriveAt = (idx) => {
-      if (Array.isArray(item.drive)) {
-        if (item.drive.length === 0) return 0;
-        return item.drive[idx] ?? item.drive[item.drive.length - 1] ?? 0;
-      }
-      return item.drive ?? 0;
-    };
-
-    if (!isMultiSa) {
-      return {
-        isMultiSa: false,
-        saList: [],
-        activeIndex: 0,
-        activeSa: saList[0] || "",
-        fullRecipeInput: baseStr,
-        drive: resolveDriveAt(0),
-        memo: Array.isArray(item.memo) ? (item.memo[0] || "") : (item.memo || "")
-      };
-    }
-
-    const activeIndex = (typeof item._selectedSaIndex === "number" && item._selectedSaIndex < saList.length)
+    const activeSaIndex = (saList.length > 0 && typeof item._selectedSaIndex === "number" && item._selectedSaIndex < saList.length)
       ? item._selectedSaIndex
       : 0;
 
-    const branches = Array.isArray(item.branch) ? item.branch : [];
-    const ending = (branches[activeIndex] || "").trim();
-    const fullRecipeInput = (baseStr && ending) ? `${baseStr} > ${ending}` : (baseStr || ending);
+    const lineBranches = Array.isArray(item.lineBranch) ? item.lineBranch : [];
+    const linePart = (lineBranches.length > 0) ? (lineBranches[activeLineIndex] || "").trim() : "";
 
-    const memo = Array.isArray(item.memo)
-      ? (item.memo[activeIndex] ?? item.memo[0] ?? "")
-      : (item.memo || "");
+    const rewardBranches = Array.isArray(item.rewardBranch) ? item.rewardBranch : [];
+    const rewardPart = (rewardBranches.length > 0) ? (rewardBranches[activeRewardIndex] || "").trim() : "";
+
+    const saBranches = Array.isArray(item.branch) ? item.branch : [];
+    const saPart = (isMultiSa && saBranches.length > 0) ? (saBranches[activeSaIndex] || "").trim() : "";
+
+    const fullRecipeInput = [baseStr, linePart, rewardPart, saPart].filter(Boolean).join(" > ");
+
+    const drive = Array.isArray(item.drive)
+      ? (item.drive[activeSaIndex] ?? item.drive[item.drive.length - 1] ?? 0)
+      : (item.drive ?? 0);
+
+    let memo = "";
+    if (Array.isArray(item.lineMemo)) {
+      memo = item.lineMemo[activeLineIndex] ?? item.lineMemo[0] ?? "";
+    } else if (Array.isArray(item.linememo)) {
+      memo = item.linememo[activeLineIndex] ?? item.linememo[0] ?? "";
+    } else if (Array.isArray(item.memo)) {
+      memo = item.memo[activeSaIndex] ?? item.memo[0] ?? "";
+    } else {
+      memo = item.memo || "";
+    }
 
     return {
-      isMultiSa: true,
+      remainedTags,
+      remainedSituationText,
+      isMultiLine,
+      lineList,
+      activeLineIndex,
+      activeLine: lineList[activeLineIndex] || "",
+      isMultiReward,
+      rewardList,
+      activeRewardIndex,
+      activeReward: rewardList[activeRewardIndex] || "",
+      isMultiSa,
       saList,
-      activeIndex,
-      activeSa: saList[activeIndex],
+      activeSaIndex,
+      activeSa: saList[activeSaIndex] || "",
       fullRecipeInput,
-      drive: resolveDriveAt(activeIndex),
+      drive,
       memo
     };
   };
 
-  // SAエリア（単発ならバッジ、複数SAならプルダウンを同じ位置に配置）
-  const renderSaArea = (display) => {
-    if (!display.isMultiSa) {
-      if (!display.activeSa) return "";
-      const isNone = /^(SA0|なし|SAなし|通常|温存|-|none)$/i.test(display.activeSa);
-      return `<span class="badge-sa${isNone ? " sa-none" : ""}">${display.activeSa}</span>`;
+  // 余ったタグの横に並べる line / reward / sa セレクト群を描画
+  const renderComboTagSelectors = (display) => {
+    const parts = [];
+
+    if (display.isMultiLine) {
+      const opts = display.lineList.map((label, idx) => {
+        const sel = idx === display.activeLineIndex ? " selected" : "";
+        return `<option value="${idx}"${sel}>${label}</option>`;
+      }).join("");
+      parts.push(`<select class="line-select" aria-label="line選択">${opts}</select>`);
     }
 
-    const optionsHtml = display.saList.map((saLabel, idx) => {
-      const selectedAttr = (idx === display.activeIndex) ? " selected" : "";
-      const displayText = saLabel === "-" ? "－" : saLabel;
-      return `<option value="${idx}"${selectedAttr}>${displayText}</option>`;
-    }).join("");
+    if (display.isMultiReward) {
+      const opts = display.rewardList.map((label, idx) => {
+        const sel = idx === display.activeRewardIndex ? " selected" : "";
+        return `<option value="${idx}"${sel}>${label}</option>`;
+      }).join("");
+      parts.push(`<select class="reward-select" aria-label="reward選択">${opts}</select>`);
+    }
 
-    return `
-      <select class="sa-select" aria-label="SAルート切り替え">
-        ${optionsHtml}
-      </select>
-    `;
+    if (display.isMultiSa) {
+      const opts = display.saList.map((label, idx) => {
+        const sel = idx === display.activeSaIndex ? " selected" : "";
+        const text = label === "-" ? "－" : label;
+        return `<option value="${idx}"${sel}>${text}</option>`;
+      }).join("");
+      parts.push(`<select class="sa-select" aria-label="SA選択">${opts}</select>`);
+    } else if (display.activeSa) {
+      const isNone = /^(SA0|なし|SAなし|通常|温存|-|none)$/i.test(display.activeSa);
+      parts.push(`<span class="badge-sa${isNone ? " sa-none" : ""}">${display.activeSa}</span>`);
+    }
+
+    return parts.length > 0 ? `<span class="tag-selectors">${parts.join("")}</span>` : "";
   };
 
   const renderCombos = () => {
@@ -475,37 +566,60 @@ window.addEventListener("DOMContentLoaded", () => {
       card.innerHTML = `
         <div class="meta">
           <span class="starter">${item.starter || ""}</span>
-          <span class="situation">${item.situation || ""}</span>
+          <span class="situation-wrap">
+            <span class="situation">${renderRemainedTags(display.remainedTags)}</span>
+            ${renderComboTagSelectors(display)}
+          </span>
           <span class="drive-cost-slot">${renderDriveCost(display.drive)}</span>
-          ${renderSaArea(display)}
         </div>
         <div class="recipe">${formatTokens(tokens, notationMode, currentChar)}</div>
         <p class="memo">${display.memo}</p>
       `;
 
-      // SAプルダウンの変更処理
+      const updateCardContent = () => {
+        const updated = resolveComboDisplay(item);
+        const updatedTokens = parseRecipeInput(updated.fullRecipeInput);
+
+        const driveSlotEl = card.querySelector(".drive-cost-slot");
+        if (driveSlotEl) {
+          driveSlotEl.innerHTML = renderDriveCost(updated.drive);
+        }
+        const recipeEl = card.querySelector(".recipe");
+        if (recipeEl) {
+          recipeEl.innerHTML = formatTokens(updatedTokens, notationMode, currentChar);
+        }
+        const memoEl = card.querySelector(".memo");
+        if (memoEl) {
+          memoEl.textContent = updated.memo;
+        }
+      };
+
+      if (display.isMultiLine) {
+        const lineSelectEl = card.querySelector("select.line-select");
+        if (lineSelectEl) {
+          lineSelectEl.addEventListener("change", () => {
+            item._selectedLineIndex = Number(lineSelectEl.value);
+            updateCardContent();
+          });
+        }
+      }
+
+      if (display.isMultiReward) {
+        const rewardSelectEl = card.querySelector("select.reward-select");
+        if (rewardSelectEl) {
+          rewardSelectEl.addEventListener("change", () => {
+            item._selectedRewardIndex = Number(rewardSelectEl.value);
+            updateCardContent();
+          });
+        }
+      }
+
       if (display.isMultiSa) {
-        const selectEl = card.querySelector("select.sa-select");
-        if (selectEl) {
-          selectEl.addEventListener("change", () => {
-            const nextIdx = Number(selectEl.value);
-            item._selectedSaIndex = nextIdx;
-
-            const updated = resolveComboDisplay(item);
-            const updatedTokens = parseRecipeInput(updated.fullRecipeInput);
-
-            const driveSlotEl = card.querySelector(".drive-cost-slot");
-            if (driveSlotEl) {
-              driveSlotEl.innerHTML = renderDriveCost(updated.drive);
-            }
-            const recipeEl = card.querySelector(".recipe");
-            if (recipeEl) {
-              recipeEl.innerHTML = formatTokens(updatedTokens, notationMode, currentChar);
-            }
-            const memoEl = card.querySelector(".memo");
-            if (memoEl) {
-              memoEl.textContent = updated.memo;
-            }
+        const saSelectEl = card.querySelector("select.sa-select");
+        if (saSelectEl) {
+          saSelectEl.addEventListener("change", () => {
+            item._selectedSaIndex = Number(saSelectEl.value);
+            updateCardContent();
           });
         }
       }

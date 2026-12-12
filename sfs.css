@@ -498,3 +498,96 @@ button.active {
   border-color: #c4b5fd;
   color: #5b21b6;
 }
+
+.combo-card .meta select.line-select {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid #93c5fd;
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  cursor: pointer;
+}
+
+/* reward切り替え（lineの右・SAの左に配置） */
+.combo-card .meta .badge-reward {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  color: #047857;
+}
+
+.combo-card .meta select.reward-select {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid #6ee7b7;
+  background-color: #ecfdf5;
+  color: #047857;
+  cursor: pointer;
+}
+
+.combo-card .meta select.reward-select:focus {
+  outline: 2px solid #10b981;
+  outline-offset: 1px;
+}
+
+/* コンボカード内のタグ・セレクト並びの重なり防止 */
+.combo-card .meta .situation-wrap {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.combo-card .meta .tag-selectors {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.combo-card .meta select.line-select,
+.combo-card .meta select.reward-select,
+.combo-card .meta select.sa-select {
+  position: relative;
+  width: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+/* コンボカード内の余りタグ・キャラ専用タグ色付け */
+.combo-card .meta .situation {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.combo-card .meta .situation-tag {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.combo-card .meta .situation-tag.is-char-tag {
+  background-color: #f5f3ff;
+  border: 1px solid #c4b5fd;
+  color: #5b21b6;
+  font-weight: 700;
+}
+
+.combo-card .meta .situation-sep {
+  opacity: 0.6;
+  margin: 0 1px;
+}
