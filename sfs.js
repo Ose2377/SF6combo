@@ -102,7 +102,7 @@ const TAG_GROUPS = [
   { label: "難易度", tags: ["基本", "高難度","簡易版"] },
   { label: "コスト・運び", tags: ["ノーゲージ", "低コスト", "リーサル", "微歩き", "入れ替え"] },
   { label: "リターン", tags: ["最大", "ガチ最大","火力重視", "運び重視", "状況重視", "ゲージ回収"] },
-  { label: "始動・状況", tags: ["確定","DI壁ドン", "DI(PC)", "スタン"] }
+  { label: "始動・状況", tags: ["確反","DI壁ドン", "DI(PC)", "スタン"] }
 ];
 
 // 自動検出用の line / reward 候補
@@ -166,6 +166,20 @@ const splitSituationTokens = (situationStr) => {
     .split(/[・、,]/)
     .map(s => s.trim())
     .filter(Boolean);
+};
+
+// routes 配列の各行を正規化: [line, sa, drive, stepRecipe, memo]
+const normalizeRoutes = (item) => {
+  if (!Array.isArray(item.routes) || item.routes.length === 0) return [];
+  return item.routes.map(row => {
+    const r = Array.isArray(row) ? row : [];
+    const line = String(r[0] ?? "").trim();
+    const sa = String(r[1] ?? "-").trim() || "-";
+    const drive = (r[2] !== undefined && r[2] !== null && r[2] !== "") ? r[2] : 0;
+    const stepRecipe = Array.isArray(r[3]) ? r[3].join(" > ") : String(r[3] ?? "").trim();
+    const memo = String(r[4] ?? "");
+    return { line, sa, drive, stepRecipe, memo };
+  });
 };
 
 // 描画処理
@@ -233,10 +247,18 @@ window.addEventListener("DOMContentLoaded", () => {
     const rewardSet = new Set([...REWARD_KEYWORDS, ...charRewardTags]);
     const lineSet = new Set(LINE_KEYWORDS);
 
-    // 明示的に item.line / item.reward があれば優先しつつ、situation からも自動検出
     const detectedLines = parseOptionList(item.line);
     const detectedRewards = parseOptionList(item.reward);
     const remainedTags = [];
+
+    const normalizedRoutes = normalizeRoutes(item);
+    if (normalizedRoutes.length > 0) {
+      normalizedRoutes.forEach(r => {
+        if (r.line && !detectedLines.includes(r.line)) {
+          detectedLines.push(r.line);
+        }
+      });
+    }
 
     rawTokens.forEach(tok => {
       if (lineSet.has(tok)) {
@@ -255,7 +277,7 @@ window.addEventListener("DOMContentLoaded", () => {
     };
   };
 
-  // item.tags / item.situation から対象タグ一覧を取得
+  // item.tags / item.situation / item.routes から対象タグ一覧を取得
   const getComboTags = (item, charName = currentChar) => {
     const rawList = Array.isArray(item.tags)
       ? item.tags
@@ -266,6 +288,11 @@ window.addEventListener("DOMContentLoaded", () => {
 
     splitSituationTokens(situationText).forEach(tok => {
       if (!normalized.includes(tok)) normalized.push(tok);
+    });
+
+    normalizeRoutes(item).forEach(r => {
+      if (r.line && !normalized.includes(r.line)) normalized.push(r.line);
+      if (r.sa && r.sa !== "-" && !normalized.includes(r.sa)) normalized.push(r.sa);
     });
 
     getKnownTagsForChar(charName).forEach(knownTag => {
@@ -360,7 +387,7 @@ window.addEventListener("DOMContentLoaded", () => {
     }
 
     if (rawToken.includes("/")) {
-      const orSep = (mode === "icon") ? ` ${IMG.OR} ` : " / ";
+      const orSep = (mode === "icon") ? IMG.OR : " / ";
       return rawToken
         .split("/")
         .map(part => part.trim())
@@ -440,9 +467,9 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-  // コンボごとの表示内容を組み立てる（line / reward 自動抽出＋余りタグの分離）
+  // コンボごとの表示内容を組み立てる（routes 配列および従来形式の両方に対応）
   const resolveComboDisplay = (item) => {
-    const baseRecipe = item.recipe ?? item.tokens ?? "";
+    const baseRecipe = item.base ?? item.recipe ?? item.tokens ?? "";
     const baseStr = Array.isArray(baseRecipe) ? baseRecipe.join(" > ") : String(baseRecipe).trim();
 
     const { lines: lineList, rewards: rewardList, remainedTags } = extractSituationParts(item, currentChar);
@@ -452,6 +479,45 @@ window.addEventListener("DOMContentLoaded", () => {
     const activeLineIndex = (lineList.length > 0 && typeof item._selectedLineIndex === "number" && item._selectedLineIndex < lineList.length)
       ? item._selectedLineIndex
       : 0;
+    const activeLine = lineList[activeLineIndex] || "";
+
+    const normalizedRoutes = normalizeRoutes(item);
+    if (normalizedRoutes.length > 0) {
+      const lineMatchedRoutes = activeLine
+        ? normalizedRoutes.filter(r => r.line === activeLine)
+        : normalizedRoutes;
+      const candidateRoutes = lineMatchedRoutes.length > 0 ? lineMatchedRoutes : normalizedRoutes;
+
+      const saList = candidateRoutes.map(r => r.sa);
+      const isMultiSa = saList.length > 1;
+      const activeSaIndex = (candidateRoutes.length > 0 && typeof item._selectedSaIndex === "number" && item._selectedSaIndex < candidateRoutes.length)
+        ? item._selectedSaIndex
+        : 0;
+      const activeRoute = candidateRoutes[activeSaIndex] || candidateRoutes[0];
+      const activeSa = activeRoute.sa;
+
+      const fullRecipeInput = [baseStr, activeRoute.stepRecipe].filter(Boolean).join(" > ");
+
+      return {
+        remainedTags,
+        remainedSituationText,
+        isMultiLine,
+        lineList,
+        activeLineIndex,
+        activeLine,
+        isMultiReward: false,
+        rewardList: [],
+        activeRewardIndex: 0,
+        activeReward: "",
+        isMultiSa,
+        saList,
+        activeSaIndex,
+        activeSa,
+        fullRecipeInput,
+        drive: activeRoute.drive,
+        memo: activeRoute.memo
+      };
+    }
 
     const isMultiReward = rewardList.length > 1;
     const activeRewardIndex = (rewardList.length > 0 && typeof item._selectedRewardIndex === "number" && item._selectedRewardIndex < rewardList.length)
@@ -496,7 +562,7 @@ window.addEventListener("DOMContentLoaded", () => {
       isMultiLine,
       lineList,
       activeLineIndex,
-      activeLine: lineList[activeLineIndex] || "",
+      activeLine,
       isMultiReward,
       rewardList,
       activeRewardIndex,
@@ -540,7 +606,8 @@ window.addEventListener("DOMContentLoaded", () => {
       parts.push(`<select class="sa-select" aria-label="SA選択">${opts}</select>`);
     } else if (display.activeSa) {
       const isNone = /^(SA0|なし|SAなし|通常|温存|-|none)$/i.test(display.activeSa);
-      parts.push(`<span class="badge-sa${isNone ? " sa-none" : ""}">${display.activeSa}</span>`);
+      const labelText = display.activeSa === "-" ? "－" : display.activeSa;
+      parts.push(`<span class="badge-sa${isNone ? " sa-none" : ""}">${labelText}</span>`);
     }
 
     return parts.length > 0 ? `<span class="tag-selectors">${parts.join("")}</span>` : "";
@@ -576,9 +643,29 @@ window.addEventListener("DOMContentLoaded", () => {
         <p class="memo">${display.memo}</p>
       `;
 
+      const bindSaSelect = () => {
+        const saSelectEl = card.querySelector("select.sa-select");
+        if (saSelectEl) {
+          saSelectEl.addEventListener("change", () => {
+            item._selectedSaIndex = Number(saSelectEl.value);
+            updateCardContent();
+          });
+        }
+      };
+
       const updateCardContent = () => {
         const updated = resolveComboDisplay(item);
         const updatedTokens = parseRecipeInput(updated.fullRecipeInput);
+
+        const selectorsWrapEl = card.querySelector(".situation-wrap");
+        if (selectorsWrapEl) {
+          selectorsWrapEl.innerHTML = `
+            <span class="situation">${renderRemainedTags(updated.remainedTags)}</span>
+            ${renderComboTagSelectors(updated)}
+          `;
+          bindLineSelect();
+          bindSaSelect();
+        }
 
         const driveSlotEl = card.querySelector(".drive-cost-slot");
         if (driveSlotEl) {
@@ -594,14 +681,19 @@ window.addEventListener("DOMContentLoaded", () => {
         }
       };
 
-      if (display.isMultiLine) {
+      const bindLineSelect = () => {
         const lineSelectEl = card.querySelector("select.line-select");
         if (lineSelectEl) {
           lineSelectEl.addEventListener("change", () => {
             item._selectedLineIndex = Number(lineSelectEl.value);
+            item._selectedSaIndex = 0;
             updateCardContent();
           });
         }
+      };
+
+      if (display.isMultiLine) {
+        bindLineSelect();
       }
 
       if (display.isMultiReward) {
@@ -615,13 +707,7 @@ window.addEventListener("DOMContentLoaded", () => {
       }
 
       if (display.isMultiSa) {
-        const saSelectEl = card.querySelector("select.sa-select");
-        if (saSelectEl) {
-          saSelectEl.addEventListener("change", () => {
-            item._selectedSaIndex = Number(saSelectEl.value);
-            updateCardContent();
-          });
-        }
+        bindSaSelect();
       }
 
       comboGridEl.appendChild(card);

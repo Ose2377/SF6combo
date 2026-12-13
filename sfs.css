@@ -371,7 +371,10 @@ button.active {
 }
 
 .recipe img.cmd-icon.or-icon {
-  margin: 0 3px;
+  height: 1.25em;
+  max-height: 24px;
+  margin: 0 -2px;
+  filter: brightness(0) opacity(0.85);
 }
 
 .recipe .tc-arrow {

@@ -22,12 +22,20 @@ registerChar("ベガ", {
     "[4]6MP_WM":   { tenkey: "[4]6MP(マイン付与時)", arrow: `${arr("[←]→")}中P(マイン付与時)`, icon: `${IMG.LC}${IMG.R}${IMG.MP}(マイン付与時)`,                   move: "中サイコクラッシャーアタック(マイン付与時)" },
     "[4]6HP_WM":   { tenkey: "[4]6HP(マイン付与時)", arrow: `${arr("[←]→")}強P(マイン付与時)`, icon: `${IMG.LC}${IMG.R}${IMG.HP}(マイン付与時)`,                   move: "強サイコクラッシャーアタック(マイン付与時)" },
     "[4]6PP_WM":   { tenkey: "[4]6PP(マイン付与時)", arrow: `${arr("[←]→")}PP(マイン付与時)`,  icon: `${IMG.LC}${IMG.R}${IMG.P}${IMG.P}(マイン付与時)`,            move: "ODサイコクラッシャーアタック(マイン付与時)" },
-    "[2]8LK":      { tenkey: "[2]8LK",              arrow: `${arr("[↓]↑")}弱K`,             ikon: `${IMG.DC}${IMG.U}${IMG.LK}`,                                 move: "弱シャドウライズ"},
-    "[2]8MK":      { tenkey: "[2]8MK",              arrow: `${arr("[↓]↑")}中K`,             ikon: `${IMG.DC}${IMG.U}${IMG.MK}`,                                 move: "中シャドウライズ"},
-    "[2]8HK":      { tenkey: "[2]8HK",              arrow: `${arr("[↓]↑")}強K`,             ikon: `${IMG.DC}${IMG.U}${IMG.HK}`,                                 move: "強シャドウライズ"},
-    "[2]8KK":      { tenkey: "[2]8KK",              arrow: `${arr("[↓]↑")}KK`,             ikon: `${IMG.DC}${IMG.U}${IMG.K}${IMG.K}`,                                 move: "ODシャドウライズ"},
-    "SR-K":        { tenkey: "K(シャドウライズ中に)",              arrow: `K(シャドウライズ中に)`,             ikon: `${IMG.K}(シャドウライズ中に)`,                                 move: "ヘッドプレス"},
-    "SR-K-P":        { tenkey: "K(シャドウライズ中に)▶P(ヘッドプレス後に)",              arrow: `K(シャドウライズ中に)▶P(ヘッドプレス後に)`,             ikon: `${IMG.K}(シャドウライズ中に)${IMG.ARROW_R}${IMG.P}(ヘッドプレス後に)`,                                 move: "ヘッドプレス▶サマーソルトスカルダイバー"},
+    "[2]8LK":      { tenkey: "[2]8LK",               arrow: `${arr("[↓]↑")}弱K`,              icon: `${IMG.DC}${IMG.U}${IMG.LK}`,                                 move: "弱シャドウライズ" },
+    "[2]8MK":      { tenkey: "[2]8MK",               arrow: `${arr("[↓]↑")}中K`,              icon: `${IMG.DC}${IMG.U}${IMG.MK}`,                                 move: "中シャドウライズ" },
+    "[2]8HK":      { tenkey: "[2]8HK",               arrow: `${arr("[↓]↑")}強K`,              icon: `${IMG.DC}${IMG.U}${IMG.HK}`,                                 move: "強シャドウライズ" },
+    "[2]8KK":      { tenkey: "[2]8KK",               arrow: `${arr("[↓]↑")}KK`,              icon: `${IMG.DC}${IMG.U}${IMG.K}${IMG.K}`,                          move: "ODシャドウライズ" },
+    "SR-K":        { tenkey: "K(シャドウライズ中に)",              arrow: `K(シャドウライズ中に)`,              icon: `${IMG.K}(シャドウライズ中に)`,                                 move: "ヘッドプレス" },
+    "SR-K-P":      { tenkey: "K(シャドウライズ中に)▶P(ヘッドプレス後に)", arrow: `K(シャドウライズ中に)▶P(ヘッドプレス後に)`, icon: `${IMG.K}(シャドウライズ中に)${IMG.ARROW_R}${IMG.P}(ヘッドプレス後に)`, move: "ヘッドプレス▶サマーソルトスカルダイバー" },
+    "SR-KK":       { tenkey: "KK(シャドウライズ中に)",             arrow: `KK(シャドウライズ中に)`,             icon: `${IMG.K}${IMG.K}(シャドウライズ中に)`,                         move: "ODヘッドプレス" },
+    "SR-P":        { tenkey: "P(シャドウライズ中に)",              arrow: `P(シャドウライズ中に)`,              icon: `${IMG.P}(シャドウライズ中に)`,                                 move: "デビルリバース" },
+    "SR-PP":       { tenkey: "PP(シャドウライズ中に)",             arrow: `PP(シャドウライズ中に)`,             icon: `${IMG.P}${IMG.P}(シャドウライズ中に)`,                         move: "ODデビルリバース" },
+    "SR-P_WM":     { tenkey: "P(シャドウライズ中に)(マイン付与時)",  arrow: `P(シャドウライズ中に)(マイン付与時)`,  icon: `${IMG.P}(シャドウライズ中に)(マイン付与時)`,                  move: "デビルリバース(マイン付与時)" },
+    "OD_SR-K":     { tenkey: "K(ODシャドウライズ中に)",            arrow: `K(ODシャドウライズ中に)`,            icon: `${IMG.K}(ODシャドウライズ中に)`,                               move: "ODヘッドプレス" },
+    "SR-PP_WM":    { tenkey: "PP(シャドウライズ中に)(マイン付与時)", arrow: `PP(シャドウライズ中に)(マイン付与時)`, icon: `${IMG.P}${IMG.P}(シャドウライズ中に)(マイン付与時)`,           move: "ODデビルリバース(マイン付与時)" },
+    "OD_SR-P":     { tenkey: "P(ODシャドウライズ中に)",            arrow: `P(ODシャドウライズ中に)`,            icon: `${IMG.P}(ODシャドウライズ中に)`,                               move: "ODデビルリバース" },
+    "OD_SR-P_WM":  { tenkey: "P(ODシャドウライズ中に)(マイン付与時)", arrow: `P(ODシャドウライズ中に)(マイン付与時)`, icon: `${IMG.P}(ODシャドウライズ中に)(マイン付与時)`,                move: "ODデビルリバース(マイン付与時)" },
     "236236K":     { tenkey: "236236K",              arrow: `${arr("↓↘→↓↘→")}K`,            icon: `${IMG.D}${IMG.DR}${IMG.R}${IMG.D}${IMG.DR}${IMG.R}${IMG.K}`, move: "ニープレスナイトメア" },
     "214214K":     { tenkey: "214214K",              arrow: `${arr("↓↙←↓↙←")}K`,            icon: `${IMG.D}${IMG.DL}${IMG.L}${IMG.D}${IMG.DL}${IMG.L}${IMG.K}`, move: "サイコパニッシャー" },
     "236236P":     { tenkey: "236236P",              arrow: `${arr("↓↘→↓↘→")}P`,            icon: `${IMG.D}${IMG.DR}${IMG.R}${IMG.D}${IMG.DR}${IMG.R}${IMG.P}`, move: "アンリミテッドサイコクラッシャー" },
@@ -38,83 +46,69 @@ registerChar("ベガ", {
     "MP-6HP":      { tenkey: "MP▶6HP",              arrow: `中P${arr("▶")}→強P`,            icon: `${IMG.MP}${IMG.ARROW_R}${IMG.R}${IMG.HP}`,                 move: "シャドウハンマー" },
     "MP-2HK":      { tenkey: "MP▶2HK",              arrow: `中P${arr("▶")}↓強K`,            icon: `${IMG.MP}${IMG.ARROW_R}${IMG.D}${IMG.HK}`,                 move: "シャドウスピア" }
   },
-tagGroups: [
+  tagGroups: [
     { label: "始動・状況", tags: ["マイン付与時"] },
     { label: "リターン", tags: ["マイン締め"] }
   ],
   combos: [
     {
-      situation: "中央・画面端・基本・マイン締め",
       starter: "中P",
-      drive: 2,
-      sa: "",
-      recipe: "MP > 2MP > 236KK",
-      lineBranch: [
-        "214HP",
-        "6HP > 214LP"
-      ],
-      branch: [
-        "",
-        ""
-      ],
-      lineMemo: [
-        "超基本コンボ。強マイン後はラッシュで中段/小足/投げが重なる。端では前ステ>持続膝。",
-        "超基本コンボ。悪夢をみせてやろう"
+      situation: "中央・画面端・基本・マイン締め",
+      base: "MP > 2MP > 236KK",
+      routes: [
+        ["中央",   "-", 2, "214HP",         "超基本コンボ。強マイン後はラッシュで中段/小足/投げが重なる。端では前ステ>持続膝。"],
+        ["画面端", "-", 2, "6HP > 214LP",   "超基本コンボ。悪夢をみせてやろう"]
       ]
     },
     {
-      situation: "基本・低コスト・ゲージ回収・マイン付与時",
       starter: "ラッシュ攻撃",
-      drive: 3,
-      sa: "",
-      recipe: "DR > 4HK > MP > 2MP > 236KK > 236HK > (マイン起爆) > [2]8HK > SR-K-P > 214LP",
-      lineBranch: [
-        ""
-      ],
-      branch: [
-        ""
-      ],
-      lineMemo: [
-        "１ゲージ回収コンボ。",
-
+      situation: "基本・低コスト・ゲージ回収・マイン付与時",
+      base: "DR > 4HK/LK > MP > 2MP > 236KK > 236HK > (マイン起爆) > [2]8HK > SR-K-P > 214LP",
+      routes: [
+        ["", "-", 3, "", "マイン再付与&1ゲージ回収のできる激つよ神コンボ。ちょいむず。"]
       ]
     },
     {
-      situation: "中央・画面端・基本・低コスト・マイン付与時・マイン締め",
-      starter: "強P(PC)",
-      drive: 0,
-      sa: "",
-      recipe: "HK(PC) > LK_FK > 4HK > [4]6HP",
-      memo: "テンプレート"
+      starter: "確定反撃",
+      situation: "中央・画面端・基本・低コスト",
+      base: "HK(PC) > LK_FK > 4HK",
+      routes: [
+        ["中央",   "SA1", 0, "[4]6HP_WM > 236236K",                                "中央強サイコはSA1のみ入る。"],
+        ["画面端", "-",   0, "[4]6HP_WM > 214LP",                                  "端ノーゲージ高火力でマイン再付与。"],
+        ["画面端", "SA3", 4, "[4]6PP_WM > [2]8HK > SR-KK > 6HP > [4]6LP > 236236P", "端リーサル・火力重視。"]
+      ]
     },
     {
-      situation: "",
-      starter: "",
-      drive: 0,
-      sa: "",
-      recipe: "2LK > 2LP > LP > [4]6LP > 236236P",
-      memo: "テンプレート"
+      starter: "最大確反",
+      situation: "密着・リーサル・ガチ最大・確反・マイン付与時",
+      base: "HK(PC) > [2]8KK > OD_SR-K > [4]6PP > [2]8HK > SR-KK",
+      routes: [
+        ["", "-",   6, "6HP > [4]6LP",                  "SAなし弱サイコ締め。"],
+        ["", "SA1", 6, "HP > 236236K",                  "強P>SA1が最大"],
+        ["", "SA2", 8, "6HP > 214PP > 214214K",         "DゲージMAX時のみ可能。足りなければSA1と同じく強P>SA2にする。"],
+        ["", "SA3", 6, "6HP > [4]6LP > SA3",            "7000超えのガチ最大。敵は死ぬ。"]
+      ]
     },
     {
-      situation: "中央・画面端・基本・運び重視・火力重視・マイン締め",
-      starter: "屈中P始動",
-      drive: 3,
-      sa: ["-", "SA3"],
-      recipe: "2MP > CR > 2HP > 236HK",
-      lineBranch: [
-        "",
-        "214MP"
-      ],
-      rewardBranch: [
-        "236MK",
-        "46HP",
-        "214LP"
-      ],
-      branch: [
-        "",
-        "236236P"
-      ],
-      memo: "状況に合わせてリワード（運び・火力・マイン締め）を選択。"
+      starter: "弱攻撃",
+      situation: "基本・低コスト・中央・画面端",
+      base: "2LK > 2LP > LP",
+      routes: [
+        ["中央",   "-",   0, "[4]6LP",                                            "中央は弱サイコ締め。"],
+        ["中央",   "SA3", 6, "CR > LP > MP > CR > HK > 4HK > [4]6HP > 236236P",   "基本小技伸ばしコンボ。"],
+        ["画面端", "-",   2, "214PP",                                             "端はODマインで攻め継続。"],
+        ["画面端", "SA3", 0, "[4]6LP > SA3",                                      "テンプレート。"]
+      ]
+    },
+    {
+      starter: "ラッシュ攻撃",
+      situation: "基本・低コスト",
+      base: "DR > 4MP > 2HP",
+      routes: [
+        ["中央",   "SA1", 3, "[2]8HK-K > SA1",                                    "中央はSA1締め。"],
+        ["画面端", "-",   3, "[2]8HK-K-P",                                        "端ノーゲージで起き攻め。"],
+        ["画面端", "SA3", 3, "[2]8HK-K > 236236P",                                "端リーサル・火力重視。"]
+      ]
     }
   ]
 });
