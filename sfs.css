@@ -600,3 +600,68 @@ button.active {
 .combo-card .meta .situation-sep {
   display: none;
 }
+
+/* ドライブゲージ画像＋数値 */
+.combo-card .drive-cost {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.combo-card .drive-cost .dr-gauge-icon {
+  height: 1.3em;
+  max-height: 24px;
+  width: auto;
+  vertical-align: -0.2em;
+}
+
+/* SAセレクト＋ゲージバッジの並び */
+.combo-card .sa-control-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* SAバッジ内のゲージ画像＋数字 */
+.combo-card .badge-sa {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.combo-card .badge-sa .sa-gauge-icon {
+  height: 1.3em;
+  max-height: 24px;
+  width: auto;
+  vertical-align: -0.2em;
+}
+
+/* レシピ内にSAバッジが出たときのサイズ調整 */
+.recipe .badge-sa {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  font-size: 0.78em;
+  line-height: 1.2;
+  vertical-align: middle;
+}
+
+.recipe .badge-sa .sa-gauge-icon {
+  height: 1.15em;
+  max-height: 20px;
+  width: auto;
+}
+
+/* レシピ内のホールドアイコン */
+.recipe img.cmd-icon.hold-icon {
+  height: 1.2em;
+  max-height: 24px;
+  margin-left: 2px;
+}
+
+.combo-card .sa-control-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
